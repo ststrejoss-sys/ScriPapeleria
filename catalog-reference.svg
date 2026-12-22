@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title description">
+  <title id="title">Imagen de referencia</title>
+  <desc id="description">Ilustración genérica de artículos de papelería; no representa una fotografía exacta del producto.</desc>
+  <rect width="640" height="480" rx="28" fill="#e8f6fb"/>
+  <rect x="142" y="87" width="250" height="302" rx="16" fill="#fff" stroke="#b8dce9" stroke-width="8"/>
+  <path d="M194 157h146M194 207h146M194 257h146M194 307h110" stroke="#b8dce9" stroke-width="10" stroke-linecap="round"/>
+  <path d="m424 122 33-17 98 191-33 17z" fill="#28a9ad" stroke="#1675a8" stroke-width="8" stroke-linejoin="round"/>
+  <path d="m424 122 33-17 13 24-33 17z" fill="#f4b860"/>
+  <path d="m522 296 33-17 12 24-33 17z" fill="#123d5a"/>
+  <rect x="113" y="407" width="414" height="42" rx="21" fill="#123d5a"/>
+  <text x="320" y="435" fill="#fff" font-family="Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="1.4" text-anchor="middle">IMAGEN DE REFERENCIA</text>
+</svg>

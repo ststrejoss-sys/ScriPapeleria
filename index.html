@@ -1,33 +1,55 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ScriPapelería | Marketplace de papelería profesional</title>
-  <link rel="icon" type="image/jpeg" href="logo-circle.jpeg" />
+  <link rel="icon" type="image/jpeg" href="logo-circular.jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <style>
     :root {
       color-scheme: light;
-      --bg: #f4f8ff;
+      --bg: #f5f9fc;
       --surface: #ffffff;
-      --surface-strong: #e8f0ff;
-      --surface-soft: #f8fbff;
-      --border: rgba(34, 91, 231, 0.12);
-      --primary: #1d4ed8;
-      --primary-dark: #112d6c;
-      --primary-soft: #dbe8ff;
-      --secondary: #0ea5e9;
-      --text: #0f172a;
-      --text-muted: #64748b;
+      --surface-strong: #e8f6fb;
+      --surface-soft: #f5fbfd;
+      --border: rgba(21, 95, 137, 0.14);
+      --primary: #1675a8;
+      --primary-dark: #123d5a;
+      --primary-soft: #d8eef7;
+      --secondary: #28a9ad;
+      --text: #183449;
+      --text-muted: #60788a;
       --success: #16a34a;
       --warning: #f59e0b;
       --danger: #ef4444;
-      --shadow: 0 18px 60px rgba(15, 23, 42, 0.08);
+      --shadow: 0 16px 42px rgba(22, 61, 90, 0.08);
       font-family: 'Inter', sans-serif;
+    }
+
+    .admin-chart-caption { margin: -8px 0 20px; color: var(--text-muted); }
+    .stock-chart { display: grid; gap: 14px; }
+    .stock-chart-row {
+      display: grid;
+      grid-template-columns: minmax(100px, 180px) minmax(80px, 1fr) 72px;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    .stock-chart-track {
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #e8f1f5;
+    }
+    .stock-chart-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
     }
 
     * { box-sizing: border-box; }
@@ -35,7 +57,7 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: linear-gradient(180deg, #eef5ff 0%, #f8fbff 100%);
+      background: linear-gradient(180deg, #f2f8fb 0%, #ffffff 60%, #f7fbfd 100%);
       color: var(--text);
       font-family: var(--font-family, 'Inter', sans-serif);
     }
@@ -45,7 +67,7 @@
     button { cursor: pointer; }
 
     .app {
-      max-width: 1440px;
+      max-width: 1380px;
       margin: 0 auto;
       padding: 0 18px 48px;
     }
@@ -87,8 +109,8 @@
       padding: 6px 10px;
     }
 
-    .header.shrink .brand img {
-      height: 48px;
+    .header.shrink     .header.shrink .brand img {
+      max-width: 205px;
     }
 
     .header.shrink .brand-title {
@@ -97,7 +119,7 @@
 
     .header-row {
       display: grid;
-      grid-template-columns: minmax(180px, 300px) 1fr auto;
+      grid-template-columns: minmax(190px, 235px) minmax(260px, 1fr) auto;
       align-items: center;
       gap: 18px;
       padding: 22px 0;
@@ -119,8 +141,9 @@
     }
 
     .brand img {
-      height: 60px;
-      width: auto;
+      width: 100%;
+      max-width: 220px;
+      height: auto;
       object-fit: contain;
     }
 
@@ -131,11 +154,7 @@
     }
 
     .brand-title {
-      display: block;
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      color: var(--primary-dark);
+      display: none;
     }
 
     .search-bar {
@@ -165,6 +184,7 @@
       border-radius: 14px;
       background: var(--primary);
       color: white;
+      background: var(--primary);
       font-weight: 600;
       transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
       box-shadow: 0 12px 28px rgba(29,78,216,0.12);
@@ -252,8 +272,8 @@
       grid-template-columns: 1fr minmax(280px, 420px);
       gap: 32px;
       align-items: center;
-      padding: 58px 0 40px;
-      min-height: 540px;
+      padding: 38px 0 48px;
+      min-height: 0;
     }
 
     .hero-copy {
@@ -315,11 +335,11 @@
 
     .hero-image {
       position: relative;
-      border-radius: 32px;
-      background: linear-gradient(180deg, rgba(235,248,255,0.9), rgba(255,255,255,0.96));
-      box-shadow: 0 26px 70px rgba(15,23,42,0.08);
+      border-radius: 22px;
+      background: linear-gradient(135deg, #e3f5f8, #edf3fc 60%, #ffffff);
+      box-shadow: 0 18px 46px rgba(18,61,90,0.08);
       overflow: hidden;
-      min-height: 420px;
+      min-height: 290px;
       display: grid;
       place-items: center;
       padding: 28px;
@@ -335,7 +355,7 @@
       width: 100%;
       height: auto;
       object-fit: contain;
-      filter: drop-shadow(0 25px 45px rgba(29,78,216,0.18));
+      filter: drop-shadow(0 12px 22px rgba(18,61,90,0.1));
     }
 
     .grid-4 {
@@ -348,7 +368,7 @@
       background: var(--surface);
       border-radius: 26px;
       border: 1px solid rgba(15,23,42,0.06);
-      box-shadow: 0 20px 40px rgba(15,23,42,0.04);
+      box-shadow: 0 8px 25px rgba(22,61,90,0.045);
       overflow: hidden;
       transition: transform 0.24s ease, box-shadow 0.24s ease;
     }
@@ -509,16 +529,35 @@
 
     .product-grid {
       display: grid;
-      gap: 24px;
+      gap: 18px;
       grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .catalog-result-count {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .catalog-pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .catalog-pagination span {
+      color: var(--text-muted);
+      font-size: 0.92rem;
     }
 
     .product-card {
       display: flex;
       flex-direction: column;
       background: var(--surface);
-      border-radius: 28px;
-      border: 1px solid rgba(15,23,42,0.05);
+      border-radius: 18px;
+      border: 1px solid rgba(21,95,137,0.1);
       overflow: hidden;
       position: relative;
       transition: transform 0.25s ease, box-shadow 0.25s ease;
@@ -573,6 +612,12 @@
       font-weight: 600;
     }
 
+    .product-card .product-code {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      overflow-wrap: anywhere;
+    }
+
     .product-card .price-group {
       display: flex;
       align-items: baseline;
@@ -585,13 +630,6 @@
       font-size: 1.35rem;
       font-weight: 700;
       color: var(--primary-dark);
-    }
-
-    .product-card .old-price { text-decoration: line-through; color: var(--text-muted); font-size: 0.95rem; }
-    .product-card .discount {
-      color: var(--success);
-      font-size: 0.93rem;
-      font-weight: 700;
     }
 
     .product-card .status {
@@ -769,12 +807,6 @@
       font-size: 2.1rem;
       font-weight: 800;
       color: var(--primary-dark);
-    }
-
-    .detail-info .detail-price .offer {
-      display: grid;
-      gap: 6px;
-      color: var(--text-muted);
     }
 
     .tag-list {
@@ -957,6 +989,8 @@
       color: white;
       font-weight: 700;
     }
+
+    .summary-card button:disabled { cursor: not-allowed; opacity: 0.55; }
 
     .cart-item {
       display: grid;
@@ -1304,6 +1338,7 @@
       opacity: 0;
       transform: translateY(16px);
       transition: opacity 0.24s ease, transform 0.24s ease;
+      pointer-events: none;
     }
 
     .toast.show {
@@ -1363,7 +1398,7 @@
       .header-row { grid-template-columns: 1fr; }
       .header-actions { justify-content: space-between; }
       .brand { justify-content: flex-start; }
-      .brand img { height: 58px; }
+      .brand img { max-width: 205px; }
       .brand-title { font-size: 16px; }
       .nav-categories { overflow-x: auto; padding-bottom: 12px; }
       .nav-categories::-webkit-scrollbar { display: none; }
@@ -1376,7 +1411,6 @@
       .form-grid { grid-template-columns: 1fr; }
       .stats-grid { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr; }
-      .product-grid { grid-template-columns: 1fr; }
       .small-category-grid { grid-template-columns: 1fr; }
       .hero { min-height: auto; padding-top: 36px; }
       .header-actions { width: 100%; justify-content: space-between; }
@@ -1393,8 +1427,7 @@
       .topbar strong { display: block; }
       .header-row { padding: 12px 0; gap: 12px; }
       .brand { gap: 10px; padding: 6px 8px; }
-      .brand img { height: 42px; }
-      .brand-title { font-size: 14px; }
+      .brand img { max-width: 180px; }
       .header-actions { gap: 8px; }
       .action-pill {
         min-width: 40px;
@@ -1440,11 +1473,10 @@
       .filter-row,
       .form-grid,
       .stats-grid,
-      .grid-4,
-      .small-category-grid,
-      .product-grid {
+      .grid-4 {
         grid-template-columns: 1fr !important;
       }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .section-header {
         flex-direction: column;
         align-items: flex-start;
@@ -1467,6 +1499,195 @@
         font-size: 16px;
       }
     }
+
+    .small-category-card {
+      width: 100%;
+      border: 1px solid rgba(21,95,137,0.12);
+      color: var(--primary-dark);
+      font: inherit;
+    }
+
+    .section-header .view-all {
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+    }
+
+    .product-card {
+      border-radius: 18px;
+      box-shadow: 0 8px 25px rgba(22,61,90,0.045);
+    }
+
+    .product-card .product-image {
+      min-height: 190px;
+      background: #f4f9fb;
+    }
+
+    .product-card .product-image img {
+      width: 100%;
+      height: 190px;
+      object-fit: contain;
+    }
+
+    .product-card .favorite {
+      width: 40px;
+      height: 40px;
+    }
+
+    .hero-image img {
+      border-radius: 10px;
+      filter: none;
+    }
+
+    .brand { padding: 4px 0; }
+    .header.shrink .brand { padding: 4px 0; }
+    .header-actions { gap: 8px; }
+    .action-pill { white-space: nowrap; font-size: 0.82rem; }
+    .action-pill.icon-only { padding: 10px 12px; }
+    .app > .topbar { padding-bottom: 8px; }
+
+    main section.active {
+      animation: sectionEnter 0.24s ease both;
+    }
+
+    @keyframes sectionEnter {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .profile-avatar {
+      width: 112px;
+      height: auto;
+      padding: 0;
+      background: transparent;
+      overflow: visible;
+    }
+
+    .profile-avatar img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      border-radius: 0;
+    }
+
+    .auth-brand {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .auth-brand img {
+      width: min(100%, 320px);
+      height: auto;
+      object-fit: contain;
+    }
+
+    .admin-store-logo {
+      width: 132px;
+      height: auto;
+      margin-bottom: 14px;
+    }
+
+    .product-card button:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+      transform: none;
+    }
+
+    .collection-empty {
+      grid-column: 1 / -1;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface);
+      color: var(--text-muted);
+    }
+
+    .image-fallback {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      min-height: inherit;
+      padding: 14px;
+      border-radius: inherit;
+      background: linear-gradient(135deg, #eaf4f8, #f7fbfd);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    .cart-item .image-fallback { min-height: 100px; }
+    .thumb-grid .image-fallback { min-height: 64px; }
+    .favorite-card .image-fallback { aspect-ratio: 1.2 / 1; }
+
+    img { height: auto; }
+
+    :focus-visible {
+      outline: 3px solid rgba(40,169,173,0.55);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 900px) {
+      .header-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 660px) {
+      html { scroll-padding-top: 230px; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .small-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .product-card .product-content { gap: 9px; padding: 13px; }
+      .product-card .product-meta { font-size: 0.8rem; }
+      .product-card .product-image { min-height: 145px; }
+      .product-card .product-image img { height: 145px; }
+      .product-card .actions { grid-template-columns: 1fr; gap: 8px; }
+      .product-card button { padding: 10px 8px; font-size: 0.83rem; }
+      .header-actions .action-label { display: none; }
+      .hero-image { min-height: 0; padding: 10px; }
+      .detail-gallery .main-image { min-height: 260px; }
+      .topbar { display: none; }
+      .header-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px;
+        padding: 10px 0;
+      }
+      .brand { grid-column: 1; grid-row: 1; }
+      .search-bar { grid-column: 1 / -1; grid-row: 2; }
+      .header-actions {
+        grid-column: 2;
+        grid-row: 1;
+        width: auto;
+        justify-content: flex-end;
+      }
+      .header-actions .action-pill {
+        min-width: 36px;
+        min-height: 40px;
+        padding: 8px;
+        gap: 5px;
+      }
+      .header-actions .action-label,
+      .header-actions .action-pill:first-child span { display: none; }
+      .nav-categories { flex-wrap: nowrap; padding: 10px 0; }
+      .header.shrink .header-row { padding: 8px 0; }
+      .header.shrink .brand img { max-width: 150px; }
+      .detail-actions button { scroll-margin-top: 230px; }
+    }
+
+    @media (max-width: 360px) {
+      .product-grid { grid-template-columns: 1fr; }
+      .stock-chart-row { grid-template-columns: 1fr 56px; }
+      .stock-chart-track { grid-column: 1 / -1; grid-row: 2; }
+      .brand img { max-width: 120px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1478,30 +1699,30 @@
 
     <header class="header">
       <div class="header-row">
-        <a class="brand" href="#" onclick="navigateTo('home')">
-          <img src="logo-circle.jpeg" alt="ScriPapelería" />
+        <a class="brand" href="#" onclick="event.preventDefault(); navigateTo('home')">
+          <img src="WhatsApp%20Image%202026-12-22%20at%203.52.21%20PM.jpeg" alt="ScriPapelería" />
           <span class="brand-title">ScriPapelería</span>
         </a>
 
         <form class="search-bar" onsubmit="event.preventDefault(); applySearch();">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="rgba(15,23,42,0.6)"><path d="M10 18a8 8 0 1 1 6.32-3.16l4.37 4.37-1.42 1.42-4.37-4.37A7.96 7.96 0 0 1 10 18Zm0-14a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"></path></svg>
-          <input id="globalSearch" type="search" placeholder="¿Qué estás buscando?" autocomplete="off" />
+          <input id="globalSearch" type="search" placeholder="Nombre, marca o código" autocomplete="off" aria-label="Buscar por nombre, marca o código" />
           <button type="submit">Buscar</button>
         </form>
 
         <div class="header-actions">
-          <button class="action-pill icon-only" title="Cuenta" onclick="navigateTo('login')">
+          <button class="action-pill" title="Mi cuenta" onclick="openAccount()">
             <svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.33 0-8 2.17-8 5v1h16v-1c0-2.83-3.67-5-8-5Z"></path></svg>
-          </button>
-          <button class="action-pill icon-only" title="Perfil" onclick="navigateTo('profile')">
-            <svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.33 0-8 2.17-8 5v1h16v-1c0-2.83-3.67-5-8-5Z"></path></svg>
+            <span>Mi cuenta</span>
           </button>
           <button class="action-pill icon-only" title="Favoritos" onclick="navigateTo('favorites')">
             <svg viewBox="0 0 24 24"><path d="M12 20.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 10.54L12 20.35Z"></path></svg>
+            <span class="action-label">Favoritos</span>
             <span class="pill-count" id="favoriteCount">0</span>
           </button>
           <button class="action-pill icon-only" title="Carrito" onclick="navigateTo('cart')">
             <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2Zm10 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2ZM7 6h14l-1.25 7H8.25L7 6Zm0-2l1.1 6h12.4a1 1 0 0 1 .97 1.24l-1.5 8.5A1 1 0 0 1 18.25 20H7.5a1 1 0 0 1-.99-.85L4 4H2V2h3Zm3 10h6v2H10v-2Z"></path></svg>
+            <span class="action-label">Carrito</span>
             <span class="pill-count" id="cartCount">0</span>
           </button>
         </div>
@@ -1527,11 +1748,11 @@
             <p>Explora productos seleccionados para estudiar, crear y organizar tus espacios con estilo premium.</p>
             <div class="hero-actions">
               <button class="btn-primary" onclick="navigateTo('catalog')">Explorar productos</button>
-              <button class="btn-secondary" onclick="navigateTo('catalog')">Ver ofertas</button>
+              <button class="btn-secondary" onclick="navigateTo('catalog')">Ver catálogo</button>
             </div>
           </div>
           <div class="hero-image">
-            <img src="logo-horizontal.jpeg" alt="Banner ScriPapelería" />
+            <img src="WhatsApp%20Image%202026-12-22%20at%203.52.21%20PM.jpeg" alt="Logo oficial de ScriPapelería" fetchpriority="high" />
           </div>
         </div>
 
@@ -1540,51 +1761,63 @@
             <h2>Categorías destacadas</h2>
             <p>Explora las colecciones más buscadas de papelería y útiles.</p>
           </div>
-          <a class="view-all" onclick="navigateTo('catalog')">Ver todo el catálogo →</a>
+          <button class="view-all" onclick="navigateTo('catalog')">Ver todo el catálogo →</button>
         </div>
 
         <div class="small-category-grid">
-          <article class="small-category-card" onclick="filterByCategory('Cuadernos')">
+          <button type="button" class="small-category-card" onclick="filterByCategory('Cuadernos')">
             <div class="small-icon">📘</div>
             <h3>Cuadernos</h3>
-          </article>
-          <article class="small-category-card" onclick="filterByCategory('Esferos y lapiceros')">
+          </button>
+          <button type="button" class="small-category-card" onclick="filterByCategory('Escritura')">
             <div class="small-icon">✏️</div>
             <h3>Escritura</h3>
-          </article>
-          <article class="small-category-card" onclick="filterByCategory('Arte y dibujo')">
+          </button>
+          <button type="button" class="small-category-card" onclick="filterByCategory('Arte')">
             <div class="small-icon">🎨</div>
             <h3>Arte</h3>
-          </article>
-          <article class="small-category-card" onclick="filterByCategory('Oficina')">
+          </button>
+          <button type="button" class="small-category-card" onclick="filterByCategory('Oficina')">
             <div class="small-icon">📁</div>
             <h3>Oficina</h3>
-          </article>
-          <article class="small-category-card" onclick="filterByCategory('Papelería escolar')">
+          </button>
+          <button type="button" class="small-category-card" onclick="filterByCategory('Escolar')">
             <div class="small-icon">🎒</div>
             <h3>Escolar</h3>
-          </article>
-          <article class="small-category-card" onclick="filterByCategory('Manualidades')">
+          </button>
+          <button type="button" class="small-category-card" onclick="filterByCategory('Manualidades')">
             <div class="small-icon">🧵</div>
             <h3>Manualidades</h3>
-          </article>
+          </button>
         </div>
         <div style="margin-top: 16px; text-align: right;"><button class="btn-secondary" onclick="navigateTo('catalog')">Ver todas</button></div>
 
         <div class="section-header" style="margin-top: 52px;">
           <div>
-            <h2>Productos más buscados</h2>
-            <p>Los artículos con mejor valoración y envíos disponibles hoy.</p>
+            <h2>Artículos del catálogo</h2>
+            <p>Una muestra de los artículos incluidos en la lista de ScriPapelería.</p>
           </div>
           <span class="badge">Selección profesional</span>
         </div>
 
         <div id="featuredProducts" class="product-grid"></div>
 
+        <div class="section-header" style="margin-top: 46px;">
+          <div><h2>Más productos del catálogo</h2><p>Continúa explorando artículos de la lista.</p></div>
+          <button class="view-all" onclick="navigateTo('catalog')">Explorar productos →</button>
+        </div>
+        <div id="recommendedProducts" class="product-grid"></div>
+
+        <div class="section-header" style="margin-top: 46px;">
+          <div><h2>Más para explorar</h2><p>Otros artículos incluidos en el catálogo.</p></div>
+          <button class="view-all" onclick="navigateTo('catalog')">Explorar catálogo →</button>
+        </div>
+        <div id="newProducts" class="product-grid"></div>
+
         <div class="section-header" style="margin-top: 52px;">
           <div>
             <h2>Ventajas de comprar en ScriPapelería</h2>
-            <p>Servicio confiable, soporte rápido y stock verificado para estudiantes y profesionales.</p>
+            <p>Servicio confiable, soporte rápido y datos claros para estudiantes y profesionales.</p>
           </div>
         </div>
 
@@ -1592,19 +1825,19 @@
           <article class="card">
             <div class="card-body">
               <h3>Envío nacional</h3>
-              <p>Despachos seguros en todo el país con seguimiento en tiempo real.</p>
+              <p>Envíos en Colombia y consulta del estado de tu pedido desde la tienda.</p>
             </div>
           </article>
           <article class="card">
             <div class="card-body">
               <h3>Pago seguro</h3>
-              <p>Interfaz preparada para pagos colombianos como PSE, Nequi, Daviplata y tarjeta.</p>
+              <p>Paga mediante los métodos disponibles de Nequi o Bancolombia.</p>
             </div>
           </article>
           <article class="card">
             <div class="card-body">
-              <h3>Stock actualizado</h3>
-              <p>Productos clasificados como disponibles, últimas unidades o agotados.</p>
+              <h3>Existencias transparentes</h3>
+              <p>Puedes realizar pedidos de los artículos del catálogo sin depender de una cantidad de inventario registrada.</p>
             </div>
           </article>
           <article class="card">
@@ -1620,14 +1853,14 @@
         <div class="section-header">
           <div>
             <h2>Catálogo completo</h2>
-            <p>Busca entre nuestros productos y aplica filtros de categoría, marca y precio.</p>
+            <p>Busca por nombre, marca, referencia o código de barras, y filtra por categoría, precio y estado.</p>
           </div>
           <button class="btn-secondary" onclick="navigateTo('home')">Volver a inicio</button>
         </div>
 
         <div class="catalog-actions">
           <div class="filters-bar">
-            <input id="filterSearch" type="text" placeholder="Buscar por nombre, marca o tipo" oninput="applySearch()" />
+            <input id="filterSearch" type="search" placeholder="Nombre, marca, referencia o código de barras" oninput="applyFilters()" />
             <select id="filterCategory" onchange="applyFilters()">
               <option value="">Todas las categorías</option>
             </select>
@@ -1635,32 +1868,26 @@
               <option value="">Todas las marcas</option>
             </select>
             <select id="filterOrder" onchange="applyFilters()">
-              <option value="recomendados">Recomendados</option>
-              <option value="masVendidos">Más vendidos</option>
+              <option value="referencia">Orden del archivo</option>
+              <option value="nombreAsc">Nombre A–Z</option>
               <option value="precioAsc">Precio menor a mayor</option>
               <option value="precioDesc">Precio mayor a menor</option>
-              <option value="mejorCalificados">Mejor calificados</option>
-              <option value="recientes">Más recientes</option>
             </select>
           </div>
           <div class="filters-bar">
             <input id="filterMinPrice" type="number" min="0" placeholder="Precio mínimo" onchange="applyFilters()" />
             <input id="filterMaxPrice" type="number" min="0" placeholder="Precio máximo" onchange="applyFilters()" />
-            <select id="filterRating" onchange="applyFilters()">
-              <option value="">Todas las calificaciones</option>
-              <option value="4">4 estrellas o más</option>
-              <option value="3">3 estrellas o más</option>
-            </select>
             <select id="filterStock" onchange="applyFilters()">
-              <option value="">Disponibilidad</option>
-              <option value="available">Con stock</option>
-              <option value="lastUnits">Últimas unidades</option>
-              <option value="out">Agotados</option>
+              <option value="">Todos los estados</option>
+              <option value="active">Activos en el archivo</option>
+              <option value="inactive">Inactivos en el archivo</option>
             </select>
           </div>
         </div>
 
+        <p id="catalogResultCount" class="catalog-result-count" aria-live="polite"></p>
         <div id="catalogGrid" class="product-grid"></div>
+        <nav id="catalogPagination" class="catalog-pagination" aria-label="Paginación del catálogo"></nav>
       </section>
 
       <section id="productPage">
@@ -1672,12 +1899,11 @@
           </div>
           <div class="detail-info">
             <div>
-              <div class="detail-meta"><strong id="detailBrand"></strong><span id="detailRating"></span><span id="detailReviews"></span></div>
+              <div class="detail-meta"><strong id="detailBrand"></strong></div>
               <h1 id="detailName"></h1>
             </div>
             <div class="detail-price">
               <div class="price" id="detailPrice"></div>
-              <div class="offer"><span id="detailOldPrice"></span><span id="detailDiscount"></span></div>
             </div>
             <div class="tag-list" id="detailTags"></div>
             <p id="detailAvailability"></p>
@@ -1689,14 +1915,17 @@
               </div>
               <div style="display:flex; gap:12px; flex-wrap: wrap;">
                 <button class="btn-primary-solid" onclick="addToCart(detailProduct.id, Number(detailQuantity.value))">Agregar al carrito</button>
+                <button class="btn-secondary-outline" onclick="buyNow(detailProduct.id, Number(detailQuantity.value))">Comprar ahora</button>
                 <button class="btn-outline" onclick="addToFavorites(detailProduct.id)">Guardar favorito</button>
               </div>
             </div>
             <div class="detail-summary">
               <li><span>Marca</span><strong id="detailSummaryBrand"></strong></li>
               <li><span>Categoría</span><strong id="detailSummaryCategory"></strong></li>
-              <li><span>Stock disponible</span><strong id="detailSummaryStock"></strong></li>
-              <li><span>Últimas unidades</span><strong id="detailSummaryStatus"></strong></li>
+              <li><span>Referencia</span><strong id="detailSummaryReference"></strong></li>
+              <li><span>U.E.</span><strong id="detailSummaryUnit"></strong></li>
+              <li><span>Disponibilidad</span><strong id="detailSummaryAvailability"></strong></li>
+              <li><span>Estado</span><strong id="detailSummaryStatus"></strong></li>
             </div>
           </div>
         </div>
@@ -1724,10 +1953,8 @@
         <div class="summary-card">
           <h3>Resumen de compra</h3>
           <div class="summary-line"><span>Subtotal</span><strong id="cartSubtotal">$0</strong></div>
-          <div class="summary-line"><span>Descuentos</span><strong id="cartDiscount">-$0</strong></div>
-          <div class="summary-line"><span>Envío</span><strong id="cartShipping">$12.000</strong></div>
           <div class="summary-total"><span>Total</span><strong id="cartTotal">$0</strong></div>
-          <button onclick="navigateTo('checkout')">Continuar compra</button>
+          <button id="cartCheckoutButton" onclick="navigateTo('checkout')">Continuar compra</button>
         </div>
       </section>
 
@@ -1918,6 +2145,7 @@
           <button class="btn-secondary" onclick="navigateTo('home')">Volver a inicio</button>
         </div>
         <div class="panel-card">
+          <div class="auth-brand"><img src="logo-circular.jpeg" alt="Logo circular de ScriPapelería" loading="lazy" /></div>
           <div class="form-grid" style="grid-template-columns: 1fr;">
             <input id="loginEmail" type="email" placeholder="Correo electrónico" />
             <input id="loginPassword" type="password" placeholder="Contraseña" />
@@ -1934,6 +2162,7 @@
           <button class="btn-secondary" onclick="navigateTo('login')">Ya tengo cuenta</button>
         </div>
         <div class="panel-card">
+          <div class="auth-brand"><img src="logo-circular.jpeg" alt="Logo circular de ScriPapelería" loading="lazy" /></div>
           <div class="form-grid">
             <input id="registerName" type="text" placeholder="Nombre" />
             <input id="registerLastName" type="text" placeholder="Apellido" />
@@ -1948,12 +2177,19 @@
 
       <section id="recovery">
         <div class="section-header">
-          <div><h2>Recuperación de contraseña</h2><p>Escribe tu correo y te enviaremos instrucciones para restablecer tu cuenta.</p></div>
+          <div><h2>Recuperación de contraseña</h2><p>Solicita un código temporal y úsalo para definir una nueva contraseña.</p></div>
           <button class="btn-secondary" onclick="navigateTo('login')">Volver a iniciar sesión</button>
         </div>
         <div class="panel-card">
-          <input id="recoveryEmail" type="email" placeholder="Correo electrónico" />
-          <button style="margin-top: 20px;" onclick="sendRecovery()">Enviar instrucciones</button>
+          <div class="auth-brand"><img src="logo-circular.jpeg" alt="Logo circular de ScriPapelería" loading="lazy" /></div>
+          <div class="form-grid" style="grid-template-columns: 1fr;">
+            <input id="recoveryEmail" type="email" placeholder="Correo electrónico" autocomplete="email" />
+            <button type="button" onclick="sendRecovery()">Enviar instrucciones</button>
+            <input id="recoveryCode" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="Código de recuperación" />
+            <input id="recoveryNewPassword" type="password" autocomplete="new-password" placeholder="Nueva contraseña" />
+            <input id="recoveryConfirmPassword" type="password" autocomplete="new-password" placeholder="Confirmar nueva contraseña" />
+            <button type="button" class="btn-secondary" onclick="resetRecoveredPassword()">Restablecer contraseña</button>
+          </div>
         </div>
       </section>
 
@@ -1963,7 +2199,7 @@
           <button class="btn-secondary" onclick="signOut()">Cerrar sesión</button>
         </div>
         <div class="profile-card">
-          <div class="profile-avatar">SP</div>
+          <div class="profile-avatar"><img src="logo-circular.jpeg" alt="Logo circular de ScriPapelería" loading="lazy" /></div>
           <div class="profile-details">
             <h3 id="profileFullName">Perfil ScriPapelería</h3>
             <p id="profileEmail">Regístrate para ver tu correo</p>
@@ -2016,14 +2252,19 @@
 
       <section id="admin">
         <div class="section-header">
-          <div><h2>Panel administrativo</h2><p>Monitorea ventas, productos, pagos y pedidos del inventario.</p></div>
+          <div><img class="admin-store-logo" src="logo-circular.jpeg" alt="Logo circular de ScriPapelería" loading="lazy" /><h2>Panel administrativo</h2><p>Monitorea ventas, productos, pagos y pedidos del inventario.</p></div>
           <button class="btn-secondary" onclick="navigateTo('home')">Salir del panel</button>
         </div>
         <div class="stats-grid">
           <div class="stats-card"><span>Ventas</span><strong id="adminSales">$0</strong></div>
           <div class="stats-card"><span>Pedidos</span><strong id="adminOrders">0</strong></div>
           <div class="stats-card"><span>Clientes</span><strong id="adminCustomers">0</strong></div>
-          <div class="stats-card"><span>Productos agotados</span><strong id="adminOutOfStock">0</strong></div>
+          <div class="stats-card"><span>Artículos activos</span><strong id="adminOutOfStock">0</strong></div>
+        </div>
+        <div class="panel-card">
+          <h3>Artículos por categoría</h3>
+          <p class="admin-chart-caption">Categorías inferidas a partir del nombre de cada artículo.</p>
+          <div id="adminInventoryChart" class="stock-chart" role="list" aria-label="Artículos por categoría"></div>
         </div>
         <div class="panel-card">
           <h3>Solicitudes de pago pendientes</h3>
@@ -2035,10 +2276,10 @@
           </div>
         </div>
         <div class="panel-card">
-          <h3>Productos recientes</h3>
+          <h3>Artículos de la lista</h3>
           <div class="table-wrapper">
             <table>
-              <thead><tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Estado</th></tr></thead>
+              <thead><tr><th>Artículo</th><th>Categoría</th><th>Precio</th><th>Pedido</th><th>Estado</th></tr></thead>
               <tbody id="adminProductTable"></tbody>
             </table>
           </div>
@@ -2081,7 +2322,7 @@
               <input id="contactSubject" type="text" placeholder="Asunto" />
               <textarea id="contactMessage" placeholder="Mensaje"></textarea>
             </div>
-            <button onclick="sendMessage()">Enviar mensaje</button>
+            <button onclick="sendMessage(event)">Enviar mensaje</button>
           </div>
         </div>
       </section>
@@ -2103,7 +2344,7 @@
     <footer class="footer">
       <div class="footer-grid">
         <div class="footer-brand">
-          <img src="logo-horizontal.jpeg" alt="ScriPapelería" />
+          <img src="WhatsApp%20Image%202026-12-22%20at%203.52.21%20PM.jpeg" alt="Logo oficial de ScriPapelería" loading="lazy" />
           <p>ScriPapelería es la tienda especializada en papelería escolar, artística y de oficina con estilo moderno y servicio profesional.</p>
         </div>
         <div class="footer-section">
@@ -2118,10 +2359,10 @@
         <div class="footer-section">
           <h4>Información</h4>
           <div class="footer-links">
-            <a>Preguntas frecuentes</a>
-            <a>Políticas</a>
-            <a>Envíos</a>
-            <a>Devoluciones</a>
+            <a onclick="navigateTo('contact')">Preguntas frecuentes</a>
+            <a onclick="navigateTo('info')">Políticas</a>
+            <a onclick="navigateTo('contact')">Envíos</a>
+            <a onclick="navigateTo('contact')">Devoluciones</a>
           </div>
         </div>
         <div class="footer-section">
@@ -2145,6 +2386,7 @@
 
   <div class="toast" id="toastMessage"><svg viewBox="0 0 24 24"><path d="M9 16.2l-4.2-4.2-1.4 1.4L9 19 20.6 7.4 19.2 6z"></path></svg><span id="toastText"></span></div>
 
+  <script src="catalog-items.js"></script>
   <script>
     // ============ CONFIGURACIÓN EMAILJS ============
     // INSTRUCCIONES: Debes obtener estos valores de https://www.emailjs.com/
@@ -2166,6 +2408,7 @@
     
     // Inicializar EmailJS
     (function() {
+      function initializeEmailJS() {
       if (typeof emailjs === 'undefined') {
         console.warn('⚠️ EmailJS no cargó correctamente. Verifica la CDN o la conexión a internet.');
         emailjsConfigured = false;
@@ -2195,6 +2438,13 @@
         console.error('❌ Error al inicializar EmailJS:', error);
         emailjsConfigured = false;
       }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initializeEmailJS, { once: true });
+      } else {
+        initializeEmailJS();
+      }
     })();
     // ============================================
 
@@ -2205,7 +2455,7 @@
       brands: ['ScriPap', 'Creativa', 'Colmena', 'OfiPlus', 'ArteNova', 'Premium Line', 'EcoDesign'],
       products: [
         {
-          id: 'p1', name: 'Cuaderno argollado universitario 100 hojas', brand: 'ScriPap', category: 'Cuadernos', price: 18500, oldPrice: 22000, discount: 16, stock: 24, rating: 4.8, reviews: 142,
+          id: 'p1', name: 'Cuaderno argollado universitario 100 hojas', brand: 'ScriPap', category: 'Cuadernos', price: 18500, stock: 24, rating: 4.8, reviews: 142,
           description: 'Cuaderno resistente con hoja rayada, tapa semidura y anillas metálicas. Ideal para universidades y clases largas.',
           features: ['100 hojas rayadas','Anillas metálicas','Tapa semidura','Formato carta'],
           specs: ['Dimensiones: 21 x 28 cm','Gramaje: 70 g/m²','Color: crema'],
@@ -2213,7 +2463,7 @@
           tags: ['Universidad','Anillado'], createdAt: '2026-06-10'
         },
         {
-          id: 'p2', name: 'Agenda semanal 2026 tapa azul', brand: 'Creativa', category: 'Agendas y planners', price: 42000, oldPrice: 0, discount: 0, stock: 38, rating: 4.9, reviews: 88,
+          id: 'p2', name: 'Agenda semanal 2026 tapa azul', brand: 'Creativa', category: 'Agendas y planners', price: 42000, stock: 38, rating: 4.9, reviews: 88,
           description: 'Agenda profesional con diseño moderno, planner semanal y espacio para notas diarias.',
           features: ['Planificador semanal','Diseño minimal','Papel de alta calidad','Calendario anual'],
           specs: ['Tamaño: 17 x 24 cm','Páginas: 192','Color: azul cielo'],
@@ -2221,7 +2471,7 @@
           tags: ['Planificación','Organización'], createdAt: '2026-05-15'
         },
         {
-          id: 'p3', name: 'Esfero punta fina color negro', brand: 'Colmena', category: 'Esferos y lapiceros', price: 8500, oldPrice: 0, discount: 0, stock: 15, rating: 4.6, reviews: 214,
+          id: 'p3', name: 'Esfero punta fina color negro', brand: 'Colmena', category: 'Esferos y lapiceros', price: 8500, stock: 15, rating: 4.6, reviews: 214,
           description: 'Juego de esferos con tinta suave, seco rápido y diseño ergonómico para uso diario.',
           features: ['Tinta negra','Punta 0.7 mm','Cuerpo antideslizante'],
           specs: ['Cantidad: 5 unidades','Tipo: gel','Garantía: 30 días'],
@@ -2229,7 +2479,7 @@
           tags: ['Oficina','Escritura'], createdAt: '2026-07-01'
         },
         {
-          id: 'p4', name: 'Set acuarelas profesionales 24 colores', brand: 'ArteNova', category: 'Arte y dibujo', price: 69000, oldPrice: 79000, discount: 13, stock: 9, rating: 4.7, reviews: 67,
+          id: 'p4', name: 'Set acuarelas profesionales 24 colores', brand: 'ArteNova', category: 'Arte y dibujo', price: 69000, stock: 9, rating: 4.7, reviews: 67,
           description: 'Caja de acuarelas con 24 tonos vibrantes, pincel dual y empaque resistente para estudio.',
           features: ['24 colores','Incluye pincel','Fácil mezcla','Duradero'],
           specs: ['Peso: 320 g','Incluye paleta','Formato compacto'],
@@ -2237,7 +2487,7 @@
           tags: ['Pintura','Manualidades'], createdAt: '2026-04-22'
         },
         {
-          id: 'p5', name: 'Resaltadores pastel x6', brand: 'EcoDesign', category: 'Resaltadores', price: 22000, oldPrice: 0, discount: 0, stock: 5, rating: 4.3, reviews: 49,
+          id: 'p5', name: 'Resaltadores pastel x6', brand: 'EcoDesign', category: 'Resaltadores', price: 22000, stock: 5, rating: 4.3, reviews: 49,
           description: 'Juego de resaltadores con colores suaves, punta biselada y tinta anti-borrado.',
           features: ['Colores pastel','Punta biselada','Tinta duradera'],
           specs: ['Cantidad: 6 unidades','Color: pastel','Secado rápido'],
@@ -2245,7 +2495,7 @@
           tags: ['Estudio','Notas'], createdAt: '2026-06-28'
         },
         {
-          id: 'p6', name: 'Set de papeles para manualidades', brand: 'Premium Line', category: 'Manualidades', price: 28500, oldPrice: 0, discount: 0, stock: 0, rating: 4.4, reviews: 32,
+          id: 'p6', name: 'Set de papeles para manualidades', brand: 'Premium Line', category: 'Manualidades', price: 28500, stock: 0, rating: 4.4, reviews: 32,
           description: 'Colección de papeles de colores, texturas y gramajes ideales para proyectos creativos.',
           features: ['Varios gramajes','Colores vibrantes','Ideal para manualidades'],
           specs: ['Contenido: 50 hojas','Tamaño: carta','Material: papel colorido'],
@@ -2253,7 +2503,7 @@
           tags: ['Manualidades','DIY'], createdAt: '2026-03-03'
         },
         {
-          id: 'p7', name: 'Organizador de escritorio modular', brand: 'OfiPlus', category: 'Organizadores', price: 56000, oldPrice: 64000, discount: 12, stock: 7, rating: 4.8, reviews: 58,
+          id: 'p7', name: 'Organizador de escritorio modular', brand: 'OfiPlus', category: 'Organizadores', price: 56000, stock: 7, rating: 4.8, reviews: 58,
           description: 'Organizador con compartimentos ajustables para lápices, notas y dispositivos pequeños.',
           features: ['Modular','Material resistente','Fácil armado'],
           specs: ['Dimensiones: 28 x 18 x 12 cm','Color: blanco y azul','Garantía: 6 meses'],
@@ -2261,7 +2511,7 @@
           tags: ['Oficina','Orden'], createdAt: '2026-02-08'
         },
         {
-          id: 'p8', name: 'Cartulina doble cara x20 hojas', brand: 'ScriPap', category: 'Cartulinas', price: 32000, oldPrice: 0, discount: 0, stock: 12, rating: 4.5, reviews: 71,
+          id: 'p8', name: 'Cartulina doble cara x20 hojas', brand: 'ScriPap', category: 'Cartulinas', price: 32000, stock: 12, rating: 4.5, reviews: 71,
           description: 'Cartulina de doble cara en tonos pastel y saturados para proyectos escolares y publicidad.',
           features: ['Doble cara','20 hojas','Colores mixtos'],
           specs: ['Tamaño: carta','Gramaje: 180 g/m²','Resistente al agua ligera'],
@@ -2289,11 +2539,201 @@
     };
 
     const currency = value => value.toLocaleString('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 });
+    const encodePassword = value => {
+      const bytes = new TextEncoder().encode(value);
+      let binary = '';
+      bytes.forEach(byte => { binary += String.fromCharCode(byte); });
+      return btoa(binary);
+    };
+
+    const CATALOG_REFERENCE_IMAGE = 'catalog-reference.svg';
+    const CATALOG_PAGE_SIZE = 36;
+    let catalogPage = 1;
+
+    function normalizeCatalogText(value) {
+      return String(value || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toUpperCase()
+        .replace(/[^A-Z0-9]+/g, ' ')
+        .trim()
+        .replace(/\s+/g, ' ');
+    }
+
+    function escapeHTML(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    const catalogBrandRules = [
+      { name: 'Faber-Castell', aliases: ['FABER CASTELL', 'FABER'] },
+      { name: 'Offi-Esco', aliases: ['OFFI ESCO', 'OFFIESCO'] },
+      { name: 'Paper Mate', aliases: ['PAPER MATE', 'PAPERMATE'] },
+      { name: 'PrismaColor', aliases: ['PRISMACOLOR'] },
+      { name: 'DoriColor', aliases: ['DORICOLOR'] },
+      { name: 'Cinta Andina', aliases: ['CINTANDINA'] },
+      { name: 'Staedtler', aliases: ['STAEDTLER', 'NORIS'] },
+      { name: 'Pointer', aliases: ['POINTER'] },
+      { name: 'Norma', aliases: ['NORMA'] },
+      { name: 'Scribe', aliases: ['SCRIBE'] },
+      { name: 'Trébol', aliases: ['TREBOL'] },
+      { name: 'Totto', aliases: ['TOTTO'] },
+      { name: 'Pelikan', aliases: ['PELIKAN'] },
+      { name: 'Sharpie', aliases: ['SHARPIE'] },
+      { name: 'Marden', aliases: ['MARDEN'] },
+      { name: 'Epson', aliases: ['EPSON'] },
+      { name: 'Kores', aliases: ['KORES'] },
+      { name: 'Beraca', aliases: ['BERACA'] },
+      { name: 'Disney', aliases: ['DISNEY'] },
+      { name: 'Bluey', aliases: ['BLUEY'] },
+      { name: 'Regent', aliases: ['REGENT'] },
+      { name: 'Morrison', aliases: ['MORRISON'] },
+      { name: 'Artesco', aliases: ['ARTESCO'] },
+      { name: 'Artecma', aliases: ['ARTECMA'] },
+      { name: 'Copapel', aliases: ['COPAPEL'] },
+      { name: 'Primavera', aliases: ['PRIMAVERA'] },
+      { name: 'Rapid', aliases: ['RAPID'] },
+      { name: 'Stabilo', aliases: ['STABILO'] },
+      { name: 'Maped', aliases: ['MAPED'] },
+      { name: 'Pelikan', aliases: ['PELICAN'] },
+      { name: 'BIC', aliases: ['BIC'] },
+      { name: 'Casio', aliases: ['CASIO'] },
+      { name: 'Canon', aliases: ['CANON'] },
+      { name: 'HP', aliases: ['HP'] },
+      { name: '3M', aliases: ['3M'] },
+      { name: 'Klim', aliases: ['KLIM'] },
+      { name: 'Mungyo', aliases: ['MUNGYO'] },
+      { name: 'Tombow', aliases: ['TOMBOW'] },
+      { name: 'Artel', aliases: ['ARTEL'] },
+      { name: 'FILA', aliases: ['FILA'] },
+      { name: 'Viniltex', aliases: ['VINILTEX'] }
+    ];
+
+    function inferCatalogBrand(name) {
+      const normalized = ` ${normalizeCatalogText(name)} `;
+      for (const brand of catalogBrandRules) {
+        if (brand.aliases.some(alias => normalized.includes(` ${normalizeCatalogText(alias)} `))) {
+          return brand.name;
+        }
+      }
+      return 'Marca no especificada';
+    }
+
+    function inferCatalogCategory(item) {
+      if (item.itemType === 'Servicio') return 'Servicios';
+      if (item.itemType === 'Combo') return 'Combos y kits';
+
+      const name = normalizeCatalogText(item.name);
+      if (/(PORTA LAPICER|ORGANIZADOR|BANDEJA|MALETIN|MORRAL|LONCHERA|CAJONERA|GRAPADORA|PERFORADORA|ENGRAPADORA|ARCHIV|CARPETA|FOLDER|LEGAJ|SEPARADOR|BIBLIORATO)/.test(name)) return 'Oficina';
+      if (/(CUADERN|(^| )CUAD( |$)|LIBRETA|AGENDA|PLANNER|BITACORA|DIARIO|LIBRO)/.test(name)) return 'Cuadernos';
+      if (/(ESFERO|BOLIG|LAPICERO|LAPIZ|PORTAMINA|BORRADOR|SACAPUNTA|RESALTADOR|MARCADOR|(^| )MARCA( |$)|MICROPUNTA|PLUMON|CORRECTOR|MINA PARA|MINAS? [0-9]|TINTA PARA)/.test(name)) return 'Escritura';
+      if (/(ACUAREL|PINTUR|PINCEL|TEMPERA|VINILO|LIENZO|PASTEL OLEO|PASTEL GRASO|OLEO|DIBUJO ARTIST|LAPIZ DE COLOR)/.test(name)) return 'Arte';
+      if (/(CARTUL|RESMA|PAPEL|BOND|BLOCK|BLOC|ACETATO|CARTON|OPALINA|KRAFT|HOJAS? PARA)/.test(name)) return 'Papel y cartulinas';
+      if (/(CINTA IMP|TONER|RIBBON|CARTUCHO|IMPRESORA|SUMADORA|PAPEL TERMICO|ROLLO TERMICO|ROLLO SATO|RECIBO POS|FORMATO|COMPROBANTE|HOJA DE VIDA|CONTRATO|PAGARE|LETRA DE CAMBIO|CTA COBRO|LLAVE FLEXON|MANECILLA LOTERO)/.test(name)) return 'Oficina';
+      if (/(ABACO|REGLA|COMPAS|TRANSPORTADOR|GEOMETR|CALCULADORA|PALO BAJA LENGUA|MATERIAL DIDACTICO|KIT ESCOLAR|SILBATO|MAPA ESCOLAR|CARTUCHERA|COLORES? X[0-9]|COLOR X[0-9]|TIJERA|ESCUADRA|ESCALA TRIANGULAR)/.test(name)) return 'Escolar';
+      if (/(GLOBO|BOMBA|CONFETI|STICKER|TARJETA|FELIZ DIA|REGALO|PAPA|MAMA|NAVIDAD|HALLOWEEN|COTILLON|CAJA MENSAJE|CAJA COFRE)/.test(name)) return 'Regalos y celebraciones';
+      if (/(FOAMY|FOMI|ICOPOR|SILICONA|PEGANTE|PEGAFACIL|ESCARCHA|MANUALIDAD|CINTA |BOLA PARTIDA|BOLA ICOPOR|CONO ICOPOR|LANA|HILO|PIOLA|PAPEL CREPE|PALITO DE|PALO BAMBU|BAMBU|POMPON|MASA PORCELAN|RODILLO ESPUMA|TROQUEL)/.test(name)) return 'Manualidades';
+      if (/(CAJA|SOBRE|ETIQUETA|ROTULO|CLIP|GANCHO|GRAPA|PORTA|CINTA|SACAGRAPA|CORCHETE|CORTADOR|CUCHILLA|BISTURY)/.test(name)) return 'Oficina';
+      return 'Papelería general';
+    }
+
+    function formatCatalogPrice(value) {
+      return Number.isFinite(value) ? currency(value) : 'No informado';
+    }
+
+    if (!Array.isArray(window.scriCatalogSource)) {
+      throw new Error('No se pudo cargar el archivo completo del catálogo de Alegra.');
+    }
+
+    data.legacyProducts = data.products.map(product => ({ ...product, archivedFromCatalog: true }));
+    data.products = window.scriCatalogSource.map(item => {
+      const brand = inferCatalogBrand(item.name);
+      const category = item.sourceCategory || inferCatalogCategory(item);
+      const reference = item.reference || '';
+      const id = `ALEGRA-${reference || `FILA-${item.rowNumber}`}`;
+      const facts = [
+        `Tipo de artículo: ${item.itemType || 'No informado'}`,
+        `U.E.: ${item.unit || 'No informada'}`,
+        `Referencia: ${reference || 'No informada en el archivo'}`,
+        `Código de producto o servicio: ${item.productCode || 'No informado en el archivo'}`,
+        `Código de barras: ${item.barcode || 'No informado en el archivo'}`,
+        `Marca: ${brand}${brand === 'Marca no especificada' ? '' : ' (inferida del nombre)'}`,
+        `Categoría: ${category}${item.sourceCategory ? '' : ' (inferida del nombre)'}`,
+        `Estado en el archivo: ${item.status || 'No informado'}`,
+        `Ítem inventariable: ${item.inventoryItem || 'No informado'}`,
+        `Ítem con variantes: ${item.hasVariants || 'No informado'}`,
+        `Venta en negativo: ${item.allowNegativeSale || 'No informado'}`,
+        `Precio base: ${formatCatalogPrice(item.basePrice)}`,
+        `Impuesto: ${Number.isFinite(item.taxRate) ? `${item.taxRate}%` : 'No informado'}`,
+        `Precio total: ${formatCatalogPrice(item.price)}`,
+        `Precio general: ${formatCatalogPrice(item.generalPrice)}`
+      ];
+      return {
+        id,
+        name: item.name,
+        brand,
+        brandSource: brand === 'Marca no especificada' ? 'missing' : 'inferred',
+        category,
+        categorySource: item.sourceCategory ? 'source' : 'inferred',
+        price: item.price,
+        stock: null,
+        rating: null,
+        reviews: null,
+        description: item.description || '',
+        features: facts.slice(0, 11),
+        specs: facts.slice(11),
+        images: [CATALOG_REFERENCE_IMAGE],
+        imageSource: 'reference',
+        tags: [category],
+        createdAt: '',
+        rowNumber: item.rowNumber,
+        itemType: item.itemType,
+        inventoryItem: item.inventoryItem,
+        hasVariants: item.hasVariants,
+        allowNegativeSale: item.allowNegativeSale,
+        productCode: item.productCode,
+        reference,
+        unit: item.unit,
+        barcode: item.barcode,
+        taxRate: item.taxRate,
+        basePrice: item.basePrice,
+        generalPrice: item.generalPrice,
+        status: item.status
+      };
+    });
+    data.categories = [...new Set(data.products.map(product => product.category))].sort((a, b) => a.localeCompare(b, 'es'));
+    data.brands = [...new Set(data.products.map(product => product.brand))].sort((a, b) => a.localeCompare(b, 'es'));
+
+    function setProductImageFallback(image) {
+      const removeFallback = () => {
+        if (image.nextElementSibling?.classList.contains('image-fallback')) image.nextElementSibling.remove();
+      };
+      image.style.display = '';
+      removeFallback();
+      if (image.dataset.fallbackBound) return;
+      image.dataset.fallbackBound = 'true';
+      image.addEventListener('error', () => {
+        const fallback = document.createElement('span');
+        fallback.className = 'image-fallback';
+        fallback.textContent = 'Fotografía no disponible';
+        image.style.display = 'none';
+        image.insertAdjacentElement('afterend', fallback);
+      }, { once: true });
+      image.addEventListener('load', () => {
+        image.style.display = '';
+        removeFallback();
+      });
+    }
 
     function init() {
       loadState();
       populateFilters();
       renderFeatured();
+      renderHomeCollections();
       renderCatalog();
       renderCounts();
       updateProfilePanel();
@@ -2344,10 +2784,19 @@
     }
 
     function navigateTo(page) {
+      if (page === 'checkout' && !state.cart.length) {
+        showToast('Agrega productos al carrito antes de continuar con la compra.');
+        page = 'cart';
+      }
+      if (page === 'checkout' && cartHasInvalidItems()) {
+        showToast('Revisa los productos y las cantidades de tu carrito antes de continuar.');
+        page = 'cart';
+      }
       const sections = document.querySelectorAll('main section');
       sections.forEach(section => section.classList.remove('active'));
       const destination = document.getElementById(page);
       if (!destination) return;
+      destination.classList.remove('hidden');
       destination.classList.add('active');
       state.activePage = page;
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2364,6 +2813,10 @@
         updateCheckout();
       }
       if (page === 'tracking') document.getElementById('trackResult').innerHTML = '';
+    }
+
+    function openAccount() {
+      navigateTo(state.user.logged ? 'profile' : 'login');
     }
 
     window.addEventListener('scroll', () => {
@@ -2393,47 +2846,116 @@
     function renderFeatured() {
       const featured = document.getElementById('featuredProducts');
       featured.innerHTML = '';
-      data.products.slice(0, 6).forEach(product => featured.appendChild(createProductCard(product)));
+      data.products
+        .filter(product => product.status === 'Activo')
+        .slice(0, 4)
+        .forEach(product => featured.appendChild(createProductCard(product)));
+    }
+
+    function renderProductCollection(containerId, products, emptyMessage) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+      if (!products.length) {
+        container.innerHTML = `<div class="collection-empty">${emptyMessage}</div>`;
+        return;
+      }
+      products.forEach(product => container.appendChild(createProductCard(product)));
+    }
+
+    function renderHomeCollections() {
+      const active = data.products.filter(product => product.status === 'Activo');
+      renderProductCollection('recommendedProducts', active.slice(4, 8), 'No hay más artículos activos disponibles.');
+      renderProductCollection('newProducts', active.slice(8, 12), 'No hay más artículos para mostrar.');
+    }
+
+    function canPurchaseProduct(product) {
+      return data.products.includes(product);
+    }
+
+    function findAnyProduct(id) {
+      return data.products.find(product => product.id === id)
+        || data.legacyProducts.find(product => product.id === id);
+    }
+
+    function productAvailabilityLabel(product) {
+      if (product.archivedFromCatalog) return 'Artículo fuera del catálogo actual';
+      return 'Disponible para pedido';
     }
 
     function renderCatalog() {
       const grid = document.getElementById('catalogGrid');
       grid.innerHTML = '';
       const filtered = getFilteredProducts();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / CATALOG_PAGE_SIZE));
+      catalogPage = Math.min(catalogPage, totalPages);
+      const start = filtered.length ? (catalogPage - 1) * CATALOG_PAGE_SIZE : 0;
+      document.getElementById('catalogResultCount').textContent = filtered.length
+        ? `Mostrando ${start + 1}–${Math.min(start + CATALOG_PAGE_SIZE, filtered.length)} de ${filtered.length.toLocaleString('es-CO')} artículos (${data.products.length.toLocaleString('es-CO')} en total).`
+        : `No encontramos artículos (${data.products.length.toLocaleString('es-CO')} en total).`;
+      renderCatalogPagination(totalPages);
       if (!filtered.length) {
         grid.innerHTML = '<div style="grid-column:1/-1;padding:30px;border-radius:24px;background:white;text-align:center;color:var(--text-muted);">No encontramos productos que coincidan con tu búsqueda.</div>';
         return;
       }
-      filtered.forEach(product => grid.appendChild(createProductCard(product)));
+      filtered.slice(start, start + CATALOG_PAGE_SIZE).forEach(product => grid.appendChild(createProductCard(product)));
+    }
+
+    function renderCatalogPagination(totalPages) {
+      const pagination = document.getElementById('catalogPagination');
+      pagination.replaceChildren();
+      if (totalPages <= 1) return;
+      const previous = document.createElement('button');
+      previous.className = 'btn-secondary';
+      previous.textContent = 'Anterior';
+      previous.disabled = catalogPage <= 1;
+      previous.onclick = () => setCatalogPage(catalogPage - 1);
+      const pageLabel = document.createElement('span');
+      pageLabel.textContent = `Página ${catalogPage.toLocaleString('es-CO')} de ${totalPages.toLocaleString('es-CO')}`;
+      const next = document.createElement('button');
+      next.className = 'btn-secondary';
+      next.textContent = 'Siguiente';
+      next.disabled = catalogPage >= totalPages;
+      next.onclick = () => setCatalogPage(catalogPage + 1);
+      pagination.append(previous, pageLabel, next);
+    }
+
+    function setCatalogPage(page) {
+      const filteredCount = getFilteredProducts().length;
+      const totalPages = Math.max(1, Math.ceil(filteredCount / CATALOG_PAGE_SIZE));
+      catalogPage = Math.min(Math.max(1, page), totalPages);
+      renderCatalog();
+      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function getFilteredProducts() {
-      const query = document.getElementById('filterSearch').value.trim().toLowerCase();
+      const query = normalizeCatalogText(document.getElementById('filterSearch').value);
       const category = document.getElementById('filterCategory').value;
       const brand = document.getElementById('filterBrand').value;
       const order = document.getElementById('filterOrder').value;
       const minPrice = Number(document.getElementById('filterMinPrice').value) || 0;
       const maxPrice = Number(document.getElementById('filterMaxPrice').value) || 0;
-      const rating = document.getElementById('filterRating').value;
-      const stock = document.getElementById('filterStock').value;
+      const status = document.getElementById('filterStock').value;
 
       let list = [...data.products];
-      if (query) list = list.filter(product => [product.name, product.brand, product.category, product.description].some(text => text.toLowerCase().includes(query)));
+      if (query) list = list.filter(product => [
+        product.name,
+        product.brand,
+        product.category,
+        product.description,
+        product.productCode,
+        product.reference,
+        product.barcode,
+        product.unit
+      ].some(value => normalizeCatalogText(value).includes(query)));
       if (category) list = list.filter(product => product.category === category);
       if (brand) list = list.filter(product => product.brand === brand);
       if (minPrice) list = list.filter(product => product.price >= minPrice);
       if (maxPrice) list = list.filter(product => product.price <= maxPrice);
-      if (rating) list = list.filter(product => product.rating >= Number(rating));
-      if (stock) {
-        if (stock === 'available') list = list.filter(p => p.stock > 0);
-        if (stock === 'lastUnits') list = list.filter(p => p.stock > 0 && p.stock < 10);
-        if (stock === 'out') list = list.filter(p => p.stock === 0);
-      }
+      if (status === 'active') list = list.filter(product => product.status === 'Activo');
+      if (status === 'inactive') list = list.filter(product => product.status === 'Inactivo');
       if (order === 'precioAsc') list.sort((a,b) => a.price - b.price);
       if (order === 'precioDesc') list.sort((a,b) => b.price - a.price);
-      if (order === 'mejorCalificados') list.sort((a,b) => b.rating - a.rating);
-      if (order === 'masVendidos') list.sort((a,b) => (b.reviews || 0) - (a.reviews || 0));
-      if (order === 'recientes') list.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+      if (order === 'nombreAsc') list.sort((a,b) => a.name.localeCompare(b.name, 'es'));
       return list;
     }
 
@@ -2445,52 +2967,59 @@
       image.className = 'product-image';
       const img = document.createElement('img');
       img.src = product.images[0];
-      img.alt = product.name;
+      img.alt = `${product.name}${product.imageSource === 'reference' ? ' — imagen de referencia' : ''}`;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      setProductImageFallback(img);
       image.appendChild(img);
       card.appendChild(image);
 
       const favButton = document.createElement('button');
       favButton.className = 'favorite' + (state.favorites.includes(product.id) ? ' active' : '');
+      favButton.type = 'button';
+      favButton.setAttribute('aria-label', state.favorites.includes(product.id) ? 'Quitar de favoritos' : 'Agregar a favoritos');
+      favButton.title = state.favorites.includes(product.id) ? 'Quitar de favoritos' : 'Agregar a favoritos';
       favButton.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 10.54L12 21.35Z"></path></svg>';
       favButton.onclick = () => toggleFavorite(product.id);
       card.appendChild(favButton);
 
       const content = document.createElement('div');
       content.className = 'product-content';
-      content.innerHTML = `
-        <h3>${product.name}</h3>
-        <div class="product-meta"><span>${product.brand}</span><span>${product.category}</span></div>
-      `;
+      const title = document.createElement('h3');
+      title.textContent = product.name;
+      const metadata = document.createElement('div');
+      metadata.className = 'product-meta';
+      const brandLabel = document.createElement('span');
+      brandLabel.textContent = product.brandSource === 'inferred' ? `Marca inferida: ${product.brand}` : product.brand;
+      const categoryLabel = document.createElement('span');
+      categoryLabel.textContent = product.categorySource === 'inferred' ? `${product.category} · inferida` : product.category;
+      metadata.append(brandLabel, categoryLabel);
+      const code = document.createElement('div');
+      code.className = 'product-code';
+      code.textContent = `Ref. ${product.reference || 'No informada'} · U.E. ${product.unit || 'No informada'}`;
+      content.append(title, metadata, code);
 
       const priceGroup = document.createElement('div');
       priceGroup.className = 'price-group';
       const price = document.createElement('span'); price.className = 'price'; price.textContent = currency(product.price);
       priceGroup.appendChild(price);
-      if (product.oldPrice) {
-        const oldPrice = document.createElement('span'); oldPrice.className = 'old-price'; oldPrice.textContent = currency(product.oldPrice);
-        const discount = document.createElement('span'); discount.className = 'discount'; discount.textContent = `-${product.discount}%`;
-        priceGroup.appendChild(oldPrice);
-        priceGroup.appendChild(discount);
-      }
 
       const status = document.createElement('span');
       status.className = 'status';
-      if (product.stock === 0) { status.textContent = 'Agotado'; status.style.background = 'rgba(239,68,68,0.1)'; status.style.color = '#b91c1c'; }
-      else if (product.stock < 10) { status.textContent = 'Últimas unidades'; status.style.background = 'rgba(245,158,11,0.12)'; status.style.color = '#92400e'; }
-      else { status.textContent = 'Disponible'; status.style.background = 'rgba(22,163,74,0.12)'; status.style.color = '#166534'; }
-
-      const rating = document.createElement('div'); rating.className = 'rating'; rating.textContent = `${product.rating} ★ (${product.reviews})`;
+      status.textContent = productAvailabilityLabel(product);
+      status.style.background = 'rgba(22,163,74,0.12)';
+      status.style.color = '#166534';
 
       const actions = document.createElement('div'); actions.className = 'actions';
-      const addCart = document.createElement('button'); addCart.className = 'btn-primary-solid'; addCart.textContent = product.stock === 0 ? 'Sin stock' : 'Agregar al carrito';
-      addCart.disabled = product.stock === 0;
+      const addCart = document.createElement('button'); addCart.className = 'btn-primary-solid';
+      addCart.textContent = 'Agregar al carrito';
+      addCart.disabled = !canPurchaseProduct(product);
       addCart.onclick = () => { addToCart(product.id, 1); };
       const see = document.createElement('button'); see.className = 'btn-secondary-outline'; see.textContent = 'Ver producto';
       see.onclick = () => openProduct(product.id);
       actions.appendChild(addCart);
       actions.appendChild(see);
 
-      content.appendChild(rating);
       content.appendChild(priceGroup);
       content.appendChild(status);
       content.appendChild(actions);
@@ -2505,12 +3034,20 @@
     }
 
     function applySearch() {
-      document.getElementById('filterSearch').value = document.getElementById('globalSearch').value;
+      const searchValue = document.getElementById('globalSearch').value;
+      document.getElementById('filterSearch').value = searchValue;
+      document.getElementById('filterCategory').value = '';
+      document.getElementById('filterBrand').value = '';
+      document.getElementById('filterMinPrice').value = '';
+      document.getElementById('filterMaxPrice').value = '';
+      document.getElementById('filterStock').value = '';
+      catalogPage = 1;
       renderCatalog();
       navigateTo('catalog');
     }
 
     function applyFilters() {
+      catalogPage = 1;
       renderCatalog();
     }
 
@@ -2527,26 +3064,48 @@
       if (!product) return;
       Object.assign(detailProduct, product);
       document.getElementById('detailMainImage').src = product.images[0];
-      document.getElementById('detailBrand').textContent = product.brand;
-      document.getElementById('detailRating').textContent = `${product.rating} ★`;
-      document.getElementById('detailReviews').textContent = `${product.reviews} reseñas`;
+      document.getElementById('detailMainImage').alt = `${product.name}${product.imageSource === 'reference' ? ' — imagen de referencia' : ''}`;
+      document.getElementById('detailMainImage').loading = 'eager';
+      document.getElementById('detailMainImage').decoding = 'async';
+      setProductImageFallback(document.getElementById('detailMainImage'));
+      document.getElementById('detailBrand').textContent = product.brandSource === 'inferred' ? `Marca inferida: ${product.brand}` : product.brand;
       document.getElementById('detailName').textContent = product.name;
       document.getElementById('detailPrice').textContent = currency(product.price);
-      document.getElementById('detailOldPrice').textContent = product.oldPrice ? currency(product.oldPrice) : '';
-      document.getElementById('detailDiscount').textContent = product.discount ? `Ahorra ${product.discount}%` : '';
-      document.getElementById('detailAvailability').textContent = product.stock === 0 ? 'Este producto está agotado.' : `Stock disponible: ${product.stock} unidades.`;
+      document.getElementById('detailAvailability').textContent = 'Puedes agregar este producto al carrito y enviar tu pedido.';
       document.getElementById('detailSummaryBrand').textContent = product.brand;
-      document.getElementById('detailSummaryCategory').textContent = product.category;
-      document.getElementById('detailSummaryStock').textContent = product.stock > 0 ? `${product.stock} unidades` : '0 unidades';
-      document.getElementById('detailSummaryStatus').textContent = product.stock === 0 ? 'Agotado' : product.stock < 10 ? 'Últimas unidades' : 'Disponible';
+      document.getElementById('detailSummaryCategory').textContent = `${product.category}${product.categorySource === 'inferred' ? ' (inferida)' : ''}`;
+      document.getElementById('detailSummaryReference').textContent = product.reference || 'No informada';
+      document.getElementById('detailSummaryUnit').textContent = product.unit || 'No informada';
+      document.getElementById('detailSummaryAvailability').textContent = productAvailabilityLabel(product);
+      document.getElementById('detailSummaryStatus').textContent = product.status || 'No informado';
       document.getElementById('detailQuantity').value = 1;
-      const tags = document.getElementById('detailTags'); tags.innerHTML = '';
-      product.tags.forEach(tag => tags.insertAdjacentHTML('beforeend', `<span>${tag}</span>`));
+      document.getElementById('detailQuantity').disabled = !canPurchaseProduct(product);
+      const addButton = document.querySelector('#productPage .detail-actions .btn-primary-solid');
+      const buyButton = document.querySelector('#productPage .detail-actions .btn-secondary-outline');
+      addButton.disabled = !canPurchaseProduct(product);
+      addButton.textContent = 'Agregar al carrito';
+      buyButton.disabled = !canPurchaseProduct(product);
+      document.querySelectorAll('#productPage .quantity-control button').forEach(button => {
+        button.disabled = !canPurchaseProduct(product);
+      });
+      const tags = document.getElementById('detailTags');
+      tags.replaceChildren();
+      product.tags.forEach(tag => {
+        const element = document.createElement('span');
+        element.textContent = tag;
+        tags.appendChild(element);
+      });
       const thumbs = document.getElementById('detailThumbs'); thumbs.innerHTML = '';
       product.images.forEach((image, index) => {
         const btn = document.createElement('button');
         btn.className = index === 0 ? 'active' : '';
-        btn.innerHTML = `<img src="${image}" alt="Miniatura ${index + 1}" />`;
+        const thumbnail = document.createElement('img');
+        thumbnail.src = image;
+        thumbnail.alt = `${product.name} — imagen de referencia ${index + 1}`;
+        btn.appendChild(thumbnail);
+        thumbnail.loading = 'lazy';
+        thumbnail.decoding = 'async';
+        setProductImageFallback(thumbnail);
         btn.onclick = () => {
           document.querySelectorAll('.thumb-grid button').forEach(node => node.classList.remove('active'));
           btn.classList.add('active');
@@ -2562,13 +3121,16 @@
       renderRelated(product.category, product.id);
 
       const breadcrumb = document.getElementById('productBreadcrumb');
-      breadcrumb.innerHTML = `
-        <button onclick="navigateTo('home')">Inicio</button>
-        <span>›</span>
-        <button onclick="navigateTo('catalog')">Catálogo</button>
-        <span>›</span>
-        <span>${product.category}</span>
-      `;
+      breadcrumb.replaceChildren();
+      const homeButton = document.createElement('button');
+      homeButton.textContent = 'Inicio';
+      homeButton.onclick = () => navigateTo('home');
+      const catalogButton = document.createElement('button');
+      catalogButton.textContent = 'Catálogo';
+      catalogButton.onclick = () => navigateTo('catalog');
+      const categoryLabel = document.createElement('span');
+      categoryLabel.textContent = product.category;
+      breadcrumb.append(homeButton, document.createTextNode(' › '), catalogButton, document.createTextNode(' › '), categoryLabel);
     }
 
     document.querySelectorAll('.tab-button').forEach(btn => btn.addEventListener('click', () => {
@@ -2582,13 +3144,13 @@
       const product = detailProduct;
       if (!product) return;
       if (type === 'descripcion') {
-        content.innerHTML = `<p>${product.description}</p>`;
+        content.innerHTML = `<p>${escapeHTML(product.description || 'Descripción no incluida en el archivo de artículos.')}</p>`;
       } else if (type === 'caracteristicas') {
-        content.innerHTML = `<ul>${product.features.map(item => `<li>${item}</li>`).join('')}</ul>`;
+        content.innerHTML = `<ul>${product.features.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul>`;
       } else if (type === 'especificaciones') {
-        content.innerHTML = `<ul>${product.specs.map(item => `<li>${item}</li>`).join('')}</ul>`;
+        content.innerHTML = `<ul>${product.specs.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul>`;
       } else if (type === 'opiniones') {
-        content.innerHTML = `<p>Opiniones reales de clientes que han comprado y usado este producto. Valoración promedio: ${product.rating} estrellas.</p>`;
+        content.innerHTML = '<p>La lista de artículos no incluye valoraciones ni opiniones de clientes.</p>';
       }
     }
 
@@ -2603,17 +3165,50 @@
 
     function addToCart(id, qty = 1) {
       const product = data.products.find(item => item.id === id);
-      if (!product || product.stock === 0) {
-        showToast('No es posible agregar el producto al carrito.');
-        return;
+      if (!product) {
+        showToast('No encontramos este producto en el catálogo.');
+        return false;
+      }
+      qty = Math.floor(Number(qty));
+      if (!Number.isFinite(qty) || qty < 1) {
+        showToast('Selecciona una cantidad válida.');
+        return false;
       }
       const item = state.cart.find(entry => entry.id === id);
-      if (item) item.quantity = Math.min(item.quantity + qty, product.stock);
-      else state.cart.push({ id, quantity: Math.min(qty, product.stock) });
+      const previousQuantity = Math.max(0, Math.floor(Number(item?.quantity) || 0));
+      const nextQuantity = previousQuantity + qty;
+      if (item) item.quantity = nextQuantity;
+      else state.cart.push({ id, quantity: nextQuantity });
       saveState();
       renderCounts();
       showToast('Producto agregado al carrito ✓');
       if (state.activePage === 'cart') renderCart();
+      return true;
+    }
+
+    function buyNow(id, qty = 1) {
+      if (!addToCart(id, qty)) return;
+      navigateTo('checkout');
+    }
+
+    function getCartTotals() {
+      let subtotal = 0;
+      state.cart.forEach(item => {
+        const product = data.products.find(entry => entry.id === item.id);
+        if (!product) return;
+        const quantity = Math.max(0, Math.floor(Number(item.quantity) || 0));
+        if (!quantity) return;
+        subtotal += product.price * quantity;
+      });
+      return { subtotal, total: subtotal };
+    }
+
+    function cartHasInvalidItems() {
+      return state.cart.some(item => {
+        const product = data.products.find(entry => entry.id === item.id);
+        const quantity = Number(item.quantity);
+        return !product || !Number.isInteger(quantity) || quantity < 1;
+      });
     }
 
     function renderCart() {
@@ -2622,49 +3217,52 @@
       if (!state.cart.length) {
         list.innerHTML = '<div style="padding:30px;background:var(--surface);border-radius:24px;color:var(--text-muted);">Tu carrito está vacío. Agrega productos y sigue comprando.</div>';
         document.getElementById('cartSubtotal').textContent = '$0';
-        document.getElementById('cartDiscount').textContent = '$0';
         document.getElementById('cartTotal').textContent = '$0';
+        document.getElementById('cartCheckoutButton').disabled = true;
         return;
       }
-      let subtotal = 0;
-      let discount = 0;
       state.cart.forEach(item => {
-        const product = data.products.find(p => p.id === item.id);
+        const product = findAnyProduct(item.id);
         if (!product) return;
+        const canPurchase = canPurchaseProduct(product);
+        const itemStatus = product.archivedFromCatalog
+          ? 'Artículo de una versión anterior del catálogo; requiere revisión'
+          : productAvailabilityLabel(product);
         const line = document.createElement('div');
         line.className = 'cart-item';
         line.innerHTML = `
-          <img src="${product.images[0]}" alt="${product.name}" />
+          <img src="${escapeHTML(product.images[0])}" alt="${escapeHTML(product.name)}" loading="lazy" />
           <div class="cart-content">
-            <h4>${product.name}</h4>
-            <small>${product.brand} · ${product.category}</small>
-            <small>${product.stock > 0 ? 'Disponible' : 'Agotado'}</small>
+            <h4>${escapeHTML(product.name)}</h4>
+            <small>${escapeHTML(product.brand)} · ${escapeHTML(product.category)}</small>
+            <small>${escapeHTML(itemStatus)}</small>
             <div class="quantity-control" style="margin-top:10px;">
-              <button type="button" onclick="updateCartQuantity('${item.id}', -1)">-</button>
-              <input type="number" min="1" value="${item.quantity}" onchange="setCartQuantity('${item.id}', this.value)" />
-              <button type="button" onclick="updateCartQuantity('${item.id}', 1)">+</button>
+              <button type="button" aria-label="Reducir cantidad" onclick="updateCartQuantity('${escapeHTML(item.id)}', -1)" ${canPurchase ? '' : 'disabled'}>-</button>
+              <input type="number" min="1" value="${item.quantity}" onchange="setCartQuantity('${escapeHTML(item.id)}', this.value)" ${canPurchase ? '' : 'disabled'} />
+              <button type="button" aria-label="Aumentar cantidad" onclick="updateCartQuantity('${escapeHTML(item.id)}', 1)" ${canPurchase ? '' : 'disabled'}>+</button>
             </div>
           </div>
           <div class="cart-actions">
             <strong>${currency(product.price * item.quantity)}</strong>
-            <button class="cart-remove" onclick="removeFromCart('${item.id}')">Eliminar</button>
+            <button class="cart-remove" onclick="removeFromCart('${escapeHTML(item.id)}')">Eliminar</button>
           </div>
         `;
+        const productImage = line.querySelector('img');
+        productImage.decoding = 'async';
+        setProductImageFallback(productImage);
         list.appendChild(line);
-        subtotal += product.price * item.quantity;
-        if (product.oldPrice) discount += (product.oldPrice - product.price) * item.quantity;
       });
-      const shipping = state.cart.length ? 12000 : 0;
-      document.getElementById('cartSubtotal').textContent = currency(subtotal);
-      document.getElementById('cartDiscount').textContent = discount ? `-${currency(discount)}` : '$0';
-      document.getElementById('cartTotal').textContent = currency(subtotal - discount + shipping);
+      const totals = getCartTotals();
+      document.getElementById('cartSubtotal').textContent = currency(totals.subtotal);
+      document.getElementById('cartTotal').textContent = currency(totals.total);
+      document.getElementById('cartCheckoutButton').disabled = cartHasInvalidItems();
     }
 
     function updateCartQuantity(id, delta) {
       const item = state.cart.find(entry => entry.id === id);
       const product = data.products.find(p => p.id === id);
       if (!item || !product) return;
-      item.quantity = Math.min(Math.max(item.quantity + delta, 1), product.stock);
+      item.quantity = Math.max((Number(item.quantity) || 0) + delta, 1);
       saveState();
       renderCart();
     }
@@ -2673,7 +3271,14 @@
       const item = state.cart.find(entry => entry.id === id);
       const product = data.products.find(p => p.id === id);
       if (!item || !product) return;
-      const quantity = Math.min(Math.max(Number(value) || 1, 1), product.stock);
+      const entered = Number(value);
+      if (!Number.isFinite(entered) || entered < 1) {
+        showToast('Selecciona una cantidad válida.');
+        renderCart();
+        return;
+      }
+      const quantity = Math.floor(entered);
+      if (quantity !== entered) showToast('La cantidad debe ser un número entero.');
       item.quantity = quantity;
       saveState();
       renderCart();
@@ -2689,7 +3294,7 @@
 
     function changeDetailQuantity(delta) {
       const input = document.getElementById('detailQuantity');
-      const value = Math.max(Number(input.value) + delta, 1);
+      const value = Math.min(Math.max(Number(input.value) + delta, 1), Number(input.max) || Infinity);
       input.value = value;
     }
 
@@ -2700,6 +3305,7 @@
       renderCounts();
       if (state.activePage === 'favorites') renderFavorites();
       renderFeatured();
+      renderHomeCollections();
       renderCatalog();
       showToast('Favorito actualizado.');
     }
@@ -2709,12 +3315,18 @@
         state.favorites.push(id);
         saveState();
         showToast('Producto guardado en favoritos.');
+      } else {
+        showToast('Este producto ya está guardado en favoritos.');
       }
       renderCounts();
+      renderFeatured();
+      renderHomeCollections();
+      renderCatalog();
+      if (state.activePage === 'favorites') renderFavorites();
     }
 
     function renderCounts() {
-      document.getElementById('cartCount').textContent = state.cart.reduce((sum, item) => sum + item.quantity, 0);
+      document.getElementById('cartCount').textContent = state.cart.reduce((sum, item) => sum + (Number(item.quantity) || 0), 0);
       document.getElementById('favoriteCount').textContent = state.favorites.length;
     }
 
@@ -2723,7 +3335,7 @@
       const password = document.getElementById('loginPassword').value;
       if (!email || !password) { showToast('Completa el correo y la contraseña.'); return; }
       const users = window.scriUsers || [];
-      const user = users.find(u => u.email === email && u.password === btoa(password));
+      const user = users.find(u => u.email === email && u.password === encodePassword(password));
       if (!user) { showToast('Correo o contraseña incorrectos.'); return; }
       state.user = { logged: true, name: user.name, lastName: user.lastName, email: user.email, phone: user.phone };
       saveState();
@@ -2744,7 +3356,7 @@
       if (password !== confirm) { showToast('Las contraseñas deben coincidir.'); return; }
       window.scriUsers = window.scriUsers || [];
       if (window.scriUsers.find(u => u.email === email)) { showToast('Ya existe una cuenta con ese correo.'); return; }
-      const newUser = { name, lastName, email, phone, password: btoa(password), addresses: [], orders: [] };
+      const newUser = { name, lastName, email, phone, password: encodePassword(password), addresses: [], orders: [] };
       window.scriUsers.push(newUser);
       state.user = { logged: true, name, lastName, email, phone };
       saveState();
@@ -2780,12 +3392,46 @@
       showToast('Se abrió tu aplicación de correo con instrucciones.');
     }
 
+    function resetRecoveredPassword() {
+      const email = document.getElementById('recoveryEmail').value.trim().toLowerCase();
+      const token = document.getElementById('recoveryCode').value.trim();
+      const password = document.getElementById('recoveryNewPassword').value;
+      const confirmation = document.getElementById('recoveryConfirmPassword').value;
+      const recovery = JSON.parse(localStorage.getItem('scriRecovery') || '{}');
+      const request = recovery[email];
+      if (!email || !token || !password || !confirmation) {
+        showToast('Completa el correo, el código y los campos de contraseña.');
+        return;
+      }
+      if (!request || request.expires < Date.now() || request.token !== token) {
+        showToast('El código no es válido o ya venció. Solicita uno nuevo.');
+        return;
+      }
+      if (password !== confirmation) {
+        showToast('Las contraseñas deben coincidir.');
+        return;
+      }
+      const user = (window.scriUsers || []).find(item => item.email === email);
+      if (!user) {
+        showToast('No existe una cuenta registrada con ese correo.');
+        return;
+      }
+      user.password = encodePassword(password);
+      delete recovery[email];
+      localStorage.setItem('scriUsers', JSON.stringify(window.scriUsers));
+      localStorage.setItem('scriRecovery', JSON.stringify(recovery));
+      document.getElementById('recoveryCode').value = '';
+      document.getElementById('recoveryNewPassword').value = '';
+      document.getElementById('recoveryConfirmPassword').value = '';
+      showToast('Contraseña actualizada. Inicia sesión con tu nueva contraseña.');
+      navigateTo('login');
+    }
+
     function updateProfilePanel() {
       const nameText = state.user.logged ? `${state.user.name} ${state.user.lastName}` : 'Visitante';
       document.getElementById('profileName').textContent = nameText;
       document.getElementById('profileFullName').textContent = state.user.logged ? nameText : 'Perfil ScriPapelería';
       document.getElementById('profileEmail').textContent = state.user.logged ? state.user.email : 'Regístrate para ver tu correo';
-      document.querySelector('.profile-avatar').textContent = state.user.logged ? state.user.name.charAt(0).toUpperCase() : 'SP';
     }
 
     function getUserBankAccounts() {
@@ -2800,18 +3446,26 @@
       return `••••••${digits.slice(-4)}`;
     }
 
+    function bankFormField(id) {
+      const fieldId = state.activePage === 'bankAccounts' ? `manageBank${id.slice(4)}` : id;
+      const container = state.activePage === 'bankAccounts'
+        ? document.getElementById('bankAccountsContainer')
+        : document.getElementById('checkoutStep3');
+      return container.querySelector(`#${fieldId}`);
+    }
+
     function resetBankAccountForm() {
-      document.getElementById('bankHolderName').value = '';
-      document.getElementById('bankDocumentType').value = '';
-      document.getElementById('bankDocumentNumber').value = '';
-      document.getElementById('bankName').value = '';
-      document.getElementById('bankAccountType').value = '';
-      document.getElementById('bankAccountNumber').value = '';
-      document.getElementById('bankCellPhone').value = '';
-      document.getElementById('bankEmail').value = state.user.email || '';
-      document.getElementById('bankMethodType').value = '';
-      document.getElementById('bankIsPrimary').checked = false;
-      document.getElementById('bankAccountFormId').value = '';
+      bankFormField('bankHolderName').value = '';
+      bankFormField('bankDocumentType').value = '';
+      bankFormField('bankDocumentNumber').value = '';
+      bankFormField('bankName').value = '';
+      bankFormField('bankAccountType').value = '';
+      bankFormField('bankAccountNumber').value = '';
+      bankFormField('bankCellPhone').value = '';
+      bankFormField('bankEmail').value = state.user.email || '';
+      bankFormField('bankMethodType').value = '';
+      bankFormField('bankIsPrimary').checked = false;
+      bankFormField('bankAccountFormId').value = '';
     }
 
     function selectCheckoutBankAccount(id) {
@@ -2871,17 +3525,17 @@
         return;
       }
 
-      const holderName = document.getElementById('bankHolderName').value.trim();
-      const documentType = document.getElementById('bankDocumentType').value;
-      const documentNumber = document.getElementById('bankDocumentNumber').value.trim();
-      const bankName = document.getElementById('bankName').value.trim();
-      const accountType = document.getElementById('bankAccountType').value;
-      const accountNumber = document.getElementById('bankAccountNumber').value.trim();
-      const cellPhone = document.getElementById('bankCellPhone').value.trim();
-      const email = document.getElementById('bankEmail').value.trim();
-      const methodType = document.getElementById('bankMethodType').value;
-      const isPrimary = document.getElementById('bankIsPrimary').checked;
-      const accountId = document.getElementById('bankAccountFormId').value;
+      const holderName = bankFormField('bankHolderName').value.trim();
+      const documentType = bankFormField('bankDocumentType').value;
+      const documentNumber = bankFormField('bankDocumentNumber').value.trim();
+      const bankName = bankFormField('bankName').value.trim();
+      const accountType = bankFormField('bankAccountType').value;
+      const accountNumber = bankFormField('bankAccountNumber').value.trim();
+      const cellPhone = bankFormField('bankCellPhone').value.trim();
+      const email = bankFormField('bankEmail').value.trim();
+      const methodType = bankFormField('bankMethodType').value;
+      const isPrimary = bankFormField('bankIsPrimary').checked;
+      const accountId = bankFormField('bankAccountFormId').value;
 
       if (!holderName || !documentType || !documentNumber || !bankName || !accountType || !accountNumber || !email || !methodType) {
         showToast('Completa todos los campos para guardar la cuenta bancaria.');
@@ -2935,17 +3589,17 @@
     function editBankAccount(accountId) {
       const account = getUserBankAccounts().find(item => item.id === accountId);
       if (!account) return;
-      document.getElementById('bankHolderName').value = account.holderName || '';
-      document.getElementById('bankDocumentType').value = account.documentType || '';
-      document.getElementById('bankDocumentNumber').value = account.documentNumber || '';
-      document.getElementById('bankName').value = account.bankName || '';
-      document.getElementById('bankAccountType').value = account.accountType || '';
-      document.getElementById('bankAccountNumber').value = account.accountNumber || '';
-      document.getElementById('bankCellPhone').value = account.cellPhone || '';
-      document.getElementById('bankEmail').value = account.email || '';
-      document.getElementById('bankMethodType').value = account.methodType || '';
-      document.getElementById('bankIsPrimary').checked = !!account.isPrimary;
-      document.getElementById('bankAccountFormId').value = account.id;
+      bankFormField('bankHolderName').value = account.holderName || '';
+      bankFormField('bankDocumentType').value = account.documentType || '';
+      bankFormField('bankDocumentNumber').value = account.documentNumber || '';
+      bankFormField('bankName').value = account.bankName || '';
+      bankFormField('bankAccountType').value = account.accountType || '';
+      bankFormField('bankAccountNumber').value = account.accountNumber || '';
+      bankFormField('bankCellPhone').value = account.cellPhone || '';
+      bankFormField('bankEmail').value = account.email || '';
+      bankFormField('bankMethodType').value = account.methodType || '';
+      bankFormField('bankIsPrimary').checked = !!account.isPrimary;
+      bankFormField('bankAccountFormId').value = account.id;
       window.scrollTo({ top: 0, behavior: 'smooth' });
       showToast('Edita la cuenta y guarda los cambios.');
     }
@@ -2984,25 +3638,25 @@
             <button type="button" onclick="resetBankAccountForm()">Agregar cuenta bancaria</button>
           </div>
           <div class="form-grid" style="grid-template-columns: repeat(2,minmax(180px,1fr)); margin-top: 18px;">
-            <input id="bankHolderName" type="text" placeholder="Nombre completo del titular" />
-            <select id="bankDocumentType">
+            <input id="manageBankHolderName" type="text" placeholder="Nombre completo del titular" />
+            <select id="manageBankDocumentType">
               <option value="">Tipo de documento</option>
               <option value="CC">Cédula de ciudadanía</option>
               <option value="CE">Cédula de extranjería</option>
               <option value="NIT">NIT</option>
               <option value="PP">Pasaporte</option>
             </select>
-            <input id="bankDocumentNumber" type="text" placeholder="Número de documento" />
-            <input id="bankName" type="text" placeholder="Banco" />
-            <select id="bankAccountType">
+            <input id="manageBankDocumentNumber" type="text" placeholder="Número de documento" />
+            <input id="manageBankName" type="text" placeholder="Banco" />
+            <select id="manageBankAccountType">
               <option value="">Tipo de cuenta</option>
               <option value="Ahorros">Ahorros</option>
               <option value="Corriente">Corriente</option>
             </select>
-            <input id="bankAccountNumber" type="text" placeholder="Número de cuenta" />
-            <input id="bankCellPhone" type="tel" placeholder="Número de celular para Nequi o Daviplata" />
-            <input id="bankEmail" type="email" value="${state.user.email || ''}" placeholder="Correo electrónico" readonly />
-            <select id="bankMethodType">
+            <input id="manageBankAccountNumber" type="text" placeholder="Número de cuenta" />
+            <input id="manageBankCellPhone" type="tel" placeholder="Número de celular para Nequi o Daviplata" />
+            <input id="manageBankEmail" type="email" value="${state.user.email || ''}" placeholder="Correo electrónico" readonly />
+            <select id="manageBankMethodType">
               <option value="">Selecciona tu método</option>
               <option value="Cuenta bancaria">Cuenta bancaria</option>
               <option value="Nequi">Nequi</option>
@@ -3010,10 +3664,10 @@
               <option value="Otro">Otro</option>
             </select>
             <label style="display:flex; align-items:center; gap:8px; min-height:48px;">
-              <input id="bankIsPrimary" type="checkbox" />
+              <input id="manageBankIsPrimary" type="checkbox" />
               <span>Usar esta como cuenta principal</span>
             </label>
-            <input id="bankAccountFormId" type="hidden" />
+            <input id="manageBankAccountFormId" type="hidden" />
           </div>
           <div style="margin-top: 18px; display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
             <button type="button" onclick="saveBankAccount()">Guardar datos bancarios</button>
@@ -3044,7 +3698,7 @@
         </div>
       `;
       container.innerHTML = panel;
-      document.getElementById('bankEmail').value = state.user.email || '';
+      bankFormField('bankEmail').value = state.user.email || '';
     }
 
     function setPrimaryBankAccount(accountId) {
@@ -3080,13 +3734,13 @@
       orders.forEach(order => {
         const card = document.createElement('div');
         card.className = 'order-card';
-        const productsList = order.items?.map(it => `${data.products.find(p => p.id === it.id)?.name || it.id} x ${it.quantity}`).join('\n') || order.products.map(id => data.products.find(p => p.id === id)?.name || id).join(', ');
+        const productsList = order.items?.map(it => `${findAnyProduct(it.id)?.name || it.id} x ${it.quantity}`).join('\n') || order.products.map(id => findAnyProduct(id)?.name || id).join(', ');
         card.innerHTML = `
           <header><h4>Pedido ${order.id}</h4><span class="status-tag status-${order.status.replace(/\s+/g,'').toLowerCase()}">${order.status}</span></header>
           <p><strong>Fecha:</strong> ${order.date}</p>
           <p><strong>Total:</strong> ${currency(order.total)}</p>
           <p><strong>Cliente:</strong> ${order.customer}</p>
-          <p style="white-space:pre-wrap"><strong>Productos:</strong> ${productsList}</p>
+          <p style="white-space:pre-wrap"><strong>Productos:</strong> ${escapeHTML(productsList)}</p>
           <p><strong>Dirección:</strong> ${order.address?.full || order.address || 'No registrada'}</p>
           <div style="display:flex;gap:10px;margin-top:12px;">
             <button style="padding:10px 14px;border:none;border-radius:12px;background:var(--primary);color:white;" onclick="showOrderDetail('${order.id}')">Ver pedido</button>
@@ -3106,20 +3760,28 @@
     function renderFavorites() {
       const container = document.getElementById('favoriteGrid');
       container.innerHTML = '';
-      const favorites = state.favorites.map(id => data.products.find(product => product.id === id)).filter(Boolean);
+      const favorites = state.favorites.map(id => findAnyProduct(id)).filter(Boolean);
       if (!favorites.length) {
         container.innerHTML = '<div style="grid-column:1/-1;padding:30px;border-radius:24px;background:var(--surface);color:var(--text-muted);">No tienes productos guardados aún. Agrega favoritos desde el catálogo.</div>';
         return;
       }
       favorites.forEach(product => {
+        const canPurchase = canPurchaseProduct(product);
+        const productStatus = product.archivedFromCatalog
+          ? 'Artículo de una versión anterior del catálogo'
+          : productAvailabilityLabel(product);
         const card = document.createElement('article');
         card.className = 'favorite-card';
         card.innerHTML = `
-          <img src="${product.images[0]}" alt="${product.name}" />
-          <div><strong>${product.name}</strong><p>${currency(product.price)}</p><small>${product.stock === 0 ? 'Agotado' : product.stock < 10 ? 'Últimas unidades' : 'Disponible'}</small></div>
-          <button class="fav-add" onclick="addToCart('${product.id}',1)">Agregar al carrito</button>
-          <button class="fav-remove" onclick="toggleFavorite('${product.id}')">Eliminar</button>
+          <img src="${escapeHTML(product.images[0])}" alt="${escapeHTML(product.name)}" />
+          <div><strong>${escapeHTML(product.name)}</strong><p>${currency(product.price)}</p><small>${escapeHTML(productStatus)}</small></div>
+          <button class="fav-add" onclick="addToCart('${escapeHTML(product.id)}',1)" ${canPurchase ? '' : 'disabled'}>${canPurchase ? 'Agregar al carrito' : 'Compra no disponible'}</button>
+          <button class="fav-remove" onclick="toggleFavorite('${escapeHTML(product.id)}')">Eliminar</button>
         `;
+        const productImage = card.querySelector('img');
+        productImage.loading = 'lazy';
+        productImage.decoding = 'async';
+        setProductImageFallback(productImage);
         container.appendChild(card);
       });
     }
@@ -3127,14 +3789,18 @@
     function renderAdmin() {
       document.getElementById('adminSales').textContent = currency(data.orders.reduce((sum, order) => sum + order.total, 0));
       document.getElementById('adminOrders').textContent = data.orders.length;
-      document.getElementById('adminCustomers').textContent = 45;
-      document.getElementById('adminOutOfStock').textContent = data.products.filter(product => product.stock === 0).length;
+      const customerEmails = [
+        ...(window.scriUsers || []).map(user => user.email),
+        ...data.orders.map(order => order.userEmail)
+      ].filter(Boolean);
+      document.getElementById('adminCustomers').textContent = new Set(customerEmails).size;
+      document.getElementById('adminOutOfStock').textContent = data.products.filter(product => product.status === 'Activo').length.toLocaleString('es-CO');
 
       const productTable = document.getElementById('adminProductTable');
       productTable.innerHTML = '';
       data.products.slice(0, 8).forEach(product => {
         const row = document.createElement('tr');
-        row.innerHTML = `<td>${product.name}</td><td>${product.category}</td><td>${currency(product.price)}</td><td>${product.stock}</td><td>${product.stock === 0 ? 'Agotado' : product.stock < 10 ? 'Stock bajo' : 'Disponible'}</td>`;
+        row.innerHTML = `<td>${escapeHTML(product.name)}</td><td>${escapeHTML(product.category)}</td><td>${currency(product.price)}</td><td>Habilitado</td><td>${escapeHTML(product.status || 'No informado')}</td>`;
         productTable.appendChild(row);
       });
 
@@ -3148,6 +3814,42 @@
       
       // Renderizar pagos pendientes
       renderAdminPayments();
+      renderAdminInventoryChart();
+    }
+
+    function renderAdminInventoryChart() {
+      const chart = document.getElementById('adminInventoryChart');
+      const totals = new Map();
+      data.products.forEach(product => {
+        totals.set(product.category, (totals.get(product.category) || 0) + 1);
+      });
+      const categories = [...totals.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 5);
+      chart.innerHTML = '';
+      if (!categories.length) {
+        chart.textContent = 'No hay artículos registrados.';
+        return;
+      }
+      const maxItems = categories[0][1];
+      categories.forEach(([category, itemCount]) => {
+        const row = document.createElement('div');
+        row.className = 'stock-chart-row';
+        row.setAttribute('role', 'listitem');
+        row.setAttribute('aria-label', `${category}: ${itemCount.toLocaleString('es-CO')} artículos`);
+        const label = document.createElement('span');
+        label.textContent = category;
+        const track = document.createElement('div');
+        track.className = 'stock-chart-track';
+        const fill = document.createElement('div');
+        fill.className = 'stock-chart-fill';
+        fill.style.width = `${Math.round(itemCount / maxItems * 100)}%`;
+        track.appendChild(fill);
+        const countLabel = document.createElement('strong');
+        countLabel.textContent = `${itemCount.toLocaleString('es-CO')} art.`;
+        row.append(label, track, countLabel);
+        chart.appendChild(row);
+      });
     }
 
     function renderAdminPayments() {
@@ -3192,7 +3894,10 @@
       
       payment.status = 'Pago aprobado';
       payment.approvedAt = new Date().toLocaleString('es-CO');
+      const order = data.orders.find(item => item.paymentRequestId === paymentId);
+      if (order) order.status = 'Pedido recibido';
       localStorage.setItem('scriPaymentRequests', JSON.stringify(window.scriPaymentRequests));
+      saveState();
       
       // Enviar correo de aprobación
       sendPaymentStatusEmail(payment, 'aprobado');
@@ -3212,7 +3917,10 @@
       payment.status = 'Pago rechazado';
       payment.rejectedAt = new Date().toLocaleString('es-CO');
       payment.rejectionReason = reason;
+      const order = data.orders.find(item => item.paymentRequestId === paymentId);
+      if (order) order.status = 'Pago rechazado';
       localStorage.setItem('scriPaymentRequests', JSON.stringify(window.scriPaymentRequests));
+      saveState();
       
       // Enviar correo de rechazo
       sendPaymentStatusEmail(payment, 'rechazado', reason);
@@ -3282,8 +3990,8 @@ Actualizado: ${new Date().toLocaleString('es-CO')}
         return;
       }
 
-      if (state.user.logged && document.getElementById('bankEmail')) {
-        document.getElementById('bankEmail').value = state.user.email || '';
+      if (state.user.logged) {
+        bankFormField('bankEmail').value = state.user.email || '';
       }
 
       if (state.user.logged && state.checkoutStep === 1) {
@@ -3307,21 +4015,15 @@ Actualizado: ${new Date().toLocaleString('es-CO')}
         if (node) node.classList.toggle('active', step === state.checkoutStep);
       });
 
-      const subtotal = state.cart.reduce((sum, item) => sum + (data.products.find(p => p.id === item.id)?.price || 0) * item.quantity, 0);
-      const discount = state.cart.reduce((sum, item) => {
-        const product = data.products.find(p => p.id === item.id);
-        return sum + (product?.oldPrice ? (product.oldPrice - product.price) * item.quantity : 0);
-      }, 0);
-      const shipping = state.cart.length ? 12000 : 0;
-      const total = subtotal - discount + shipping;
+      const totals = getCartTotals();
 
       if (document.getElementById('confirmProductCount')) {
         document.getElementById('confirmProductCount').textContent = `${state.cart.length} productos`;
-        document.getElementById('confirmSubtotal').textContent = currency(subtotal - discount);
-        document.getElementById('confirmTotal').textContent = currency(total);
+        document.getElementById('confirmSubtotal').textContent = currency(totals.subtotal);
+        document.getElementById('confirmTotal').textContent = currency(totals.total);
       }
       if (document.getElementById('paymentAmount')) {
-        document.getElementById('paymentAmount').textContent = currency(total);
+        document.getElementById('paymentAmount').textContent = currency(totals.total);
       }
 
       if (document.getElementById('checkoutSummaryProducts')) {
@@ -3332,7 +4034,7 @@ Actualizado: ${new Date().toLocaleString('es-CO')}
         }).join('<br>') || 'No hay productos en el carrito.';
       }
       if (document.getElementById('checkoutSummaryTotal')) {
-        document.getElementById('checkoutSummaryTotal').textContent = currency(total);
+        document.getElementById('checkoutSummaryTotal').textContent = currency(totals.total);
       }
       if (document.getElementById('checkoutSummaryMethod')) {
         const selectedPayment = document.querySelector('input[name="paymentMethod"]:checked');
@@ -3349,6 +4051,11 @@ Actualizado: ${new Date().toLocaleString('es-CO')}
       if (!state.user.logged) {
         showToast('⚠️ Debes iniciar sesión para continuar.');
         navigateTo('login');
+        return;
+      }
+      if (!state.cart.length || cartHasInvalidItems()) {
+        showToast('Revisa los productos y las cantidades del carrito antes de continuar.');
+        navigateTo('cart');
         return;
       }
 
@@ -3398,18 +4105,20 @@ Actualizado: ${new Date().toLocaleString('es-CO')}
 
     function completeOrder() {
       if (!state.cart.length) { showToast('Tu carrito está vacío.'); return; }
+      if (cartHasInvalidItems()) {
+        showToast('No se puede completar la compra: revisa los productos y las cantidades.');
+        return;
+      }
       state.checkoutData = state.checkoutData || {};
       const customer = state.checkoutData.customer || (state.user.logged ? { name: state.user.name, last: state.user.lastName, email: state.user.email, phone: state.user.phone } : null);
       const address = state.checkoutData.address || null;
       const payment = state.checkoutData.payment || 'No especificado';
       if (!customer || !customer.name || !customer.email) { showToast('Completa la información del cliente antes de confirmar.'); return; }
       const items = state.cart.map(item => ({ id: item.id, quantity: item.quantity, price: data.products.find(p => p.id === item.id)?.price || 0 }));
-      const subtotal = items.reduce((s, it) => s + it.price * it.quantity, 0);
-      const shipping = state.cart.length ? 12000 : 0;
       const newOrder = {
         id: `SCP-${Math.floor(1000 + Math.random() * 9000)}`,
         date: new Date().toLocaleString('es-CO'),
-        total: subtotal + shipping,
+        total: getCartTotals().total,
         status: 'Pedido recibido',
         items,
         customer: `${customer.name} ${customer.last || ''}`.trim(),
@@ -3439,19 +4148,27 @@ Actualizado: ${new Date().toLocaleString('es-CO')}
     
     function selectPaymentMethod(method) {
       // Actualizar radio button
-      document.querySelector(`input[value="${method}"]`).checked = true;
+      const radio = document.querySelector(`input[name="paymentMethod"][value="${method}"]`);
+      if (!radio) return;
+      radio.checked = true;
       
       // Ocultar todos los datos de pago
       document.getElementById('nequiData').style.display = 'none';
       document.getElementById('bancolombiaData').style.display = 'none';
+      document.getElementById('paymentNequi').style.borderColor = 'transparent';
+      document.getElementById('paymentBancolombia').style.borderColor = 'transparent';
       
       // Mostrar datos del método seleccionado
       if (method === 'nequi') {
         document.getElementById('nequiData').style.display = 'block';
-        document.getElementById('selectedMethodDisplay').textContent = '📱 Nequi - Número: 315 3269410';
+        document.getElementById('paymentNequi').style.borderColor = 'var(--primary)';
+        const display = document.getElementById('selectedMethodDisplay');
+        if (display) display.textContent = '📱 Nequi - Número: 315 3269410';
       } else if (method === 'bancolombia') {
         document.getElementById('bancolombiaData').style.display = 'block';
-        document.getElementById('selectedMethodDisplay').textContent = '🏦 Bancolombia - Cuenta de ahorros: 84850645671';
+        document.getElementById('paymentBancolombia').style.borderColor = 'var(--primary)';
+        const display = document.getElementById('selectedMethodDisplay');
+        if (display) display.textContent = '🏦 Bancolombia - Cuenta de ahorros: 84850645671';
       }
     }
 
@@ -3523,6 +4240,11 @@ Actualizado: ${new Date().toLocaleString('es-CO')}
         showToast('Tu carrito está vacío.');
         return;
       }
+      if (cartHasInvalidItems()) {
+        showToast('Revisa los productos y las cantidades de tu carrito antes de confirmar.');
+        navigateTo('cart');
+        return;
+      }
 
       state.checkoutData = state.checkoutData || {};
       const customer = state.checkoutData.customer || { name: state.user.name, last: state.user.lastName, email: state.user.email, phone: state.user.phone };
@@ -3536,9 +4258,7 @@ Actualizado: ${new Date().toLocaleString('es-CO')}
 
       // Calcular monto
       const items = state.cart.map(item => ({ id: item.id, quantity: item.quantity, price: data.products.find(p => p.id === item.id)?.price || 0 }));
-      const subtotal = items.reduce((s, it) => s + it.price * it.quantity, 0);
-      const shipping = state.cart.length ? 12000 : 0;
-      const total = subtotal + shipping;
+      const total = getCartTotals().total;
       const reference = `PED-${Date.now()}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
       const orderDate = new Date().toLocaleString('es-CO');
 
@@ -3562,6 +4282,19 @@ Actualizado: ${new Date().toLocaleString('es-CO')}
 
       window.scriPaymentRequests.push(paymentRequest);
       localStorage.setItem('scriPaymentRequests', JSON.stringify(window.scriPaymentRequests));
+      data.orders.unshift({
+        id: reference,
+        paymentRequestId: paymentRequest.id,
+        date: orderDate,
+        total,
+        status: 'Pendiente de verificación',
+        items,
+        customer: paymentRequest.userName,
+        userEmail: paymentRequest.userEmail,
+        phone: paymentRequest.phone,
+        address,
+        payment: paymentMethod
+      });
 
       // Enviar confirmación por correo
       sendPaymentConfirmationEmail(paymentRequest);
@@ -3585,6 +4318,7 @@ Actualizado: ${new Date().toLocaleString('es-CO')}
       state.checkoutData = {};
       saveState();
       renderCounts();
+      renderAdmin();
 
       showToast('✅ Tu pedido está listo para enviarse por WhatsApp.');
       setTimeout(() => navigateTo('orders'), 1200);
@@ -3678,12 +4412,12 @@ Si tienes dudas, contáctanos por WhatsApp: 317 443 7303
       result.innerHTML = `<p><strong>Pedido:</strong> ${order.id}</p><p><strong>Estado:</strong> ${order.status}</p><p><strong>Total:</strong> ${currency(order.total)}</p>`;
     }
 
-    function sendMessage() {
+    function sendMessage(submitEvent) {
       const name = document.getElementById('contactName').value.trim();
       const email = document.getElementById('contactEmail').value.trim();
       const subject = document.getElementById('contactSubject').value.trim();
       const message = document.getElementById('contactMessage').value.trim();
-      const sendButton = event.target;
+      const sendButton = submitEvent.currentTarget;
       
       // Validar que todos los campos estén completos
       if (!name || !email || !subject || !message) { 
