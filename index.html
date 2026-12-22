@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ScriPapelería | Marketplace de papelería profesional</title>
+  <title>ScriPapelería | Tienda en línea de papelería profesional</title>
   <link rel="icon" type="image/jpeg" href="logo-circular.jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1693,7 +1693,7 @@
 <body>
   <div class="app">
     <div class="topbar">
-      <div>Marketplace colombiano de papelería profesional.</div>
+      <div>Tienda colombiana en línea de papelería profesional.</div>
       <div><strong>Envíos en todo el país</strong> | WhatsApp 317 443 7303</div>
     </div>
 
@@ -1735,7 +1735,7 @@
         <button class="nav-category" onclick="filterByCategory('Oficina')">Oficina</button>
         <button class="nav-category" onclick="filterByCategory('Papelería escolar')">Escolar</button>
         <button class="nav-category" onclick="filterByCategory('Manualidades')">Manualidades</button>
-        <button class="nav-category" onclick="navigateTo('catalog')">Ver todas</button>
+        <button class="nav-category" onclick="navigateTo('catalog')">Explorar catálogo</button>
       </nav>
     </header>
 
@@ -1745,7 +1745,7 @@
           <div class="hero-copy">
             <span class="eyebadge">ScriPapelería</span>
             <h1>La papelería en línea que se siente moderna, confiable y creativa.</h1>
-            <p>Explora productos seleccionados para estudiar, crear y organizar tus espacios con estilo premium.</p>
+            <p>Explora productos para estudiar, crear y organizar tus espacios con un estilo moderno y cuidado.</p>
             <div class="hero-actions">
               <button class="btn-primary" onclick="navigateTo('catalog')">Explorar productos</button>
               <button class="btn-secondary" onclick="navigateTo('catalog')">Ver catálogo</button>
@@ -1761,7 +1761,7 @@
             <h2>Categorías destacadas</h2>
             <p>Explora las colecciones más buscadas de papelería y útiles.</p>
           </div>
-          <button class="view-all" onclick="navigateTo('catalog')">Ver todo el catálogo →</button>
+          <button class="view-all" onclick="navigateTo('catalog')">Explorar el catálogo →</button>
         </div>
 
         <div class="small-category-grid">
@@ -1790,7 +1790,7 @@
             <h3>Manualidades</h3>
           </button>
         </div>
-        <div style="margin-top: 16px; text-align: right;"><button class="btn-secondary" onclick="navigateTo('catalog')">Ver todas</button></div>
+        <div style="margin-top: 16px; text-align: right;"><button class="btn-secondary" onclick="navigateTo('catalog')">Explorar catálogo</button></div>
 
         <div class="section-header" style="margin-top: 52px;">
           <div>
@@ -1831,13 +1831,13 @@
           <article class="card">
             <div class="card-body">
               <h3>Pago seguro</h3>
-              <p>Paga mediante los métodos disponibles de Nequi o Bancolombia.</p>
+              <p>Paga a través de Nequi o Bancolombia, según las opciones disponibles.</p>
             </div>
           </article>
           <article class="card">
             <div class="card-body">
-              <h3>Existencias transparentes</h3>
-              <p>Puedes realizar pedidos de los artículos del catálogo sin depender de una cantidad de inventario registrada.</p>
+              <h3>Pedidos sin confirmación de existencias</h3>
+              <p>Puedes pedir artículos del catálogo aunque no haya una cantidad de inventario registrada.</p>
             </div>
           </article>
           <article class="card">
@@ -1868,10 +1868,10 @@
               <option value="">Todas las marcas</option>
             </select>
             <select id="filterOrder" onchange="applyFilters()">
-              <option value="referencia">Orden del archivo</option>
-              <option value="nombreAsc">Nombre A–Z</option>
-              <option value="precioAsc">Precio menor a mayor</option>
-              <option value="precioDesc">Precio mayor a menor</option>
+              <option value="referencia">Orden original del catálogo</option>
+              <option value="nombreAsc">Nombre: A–Z</option>
+              <option value="precioAsc">Precio: de menor a mayor</option>
+              <option value="precioDesc">Precio: de mayor a menor</option>
             </select>
           </div>
           <div class="filters-bar">
@@ -1916,7 +1916,7 @@
               <div style="display:flex; gap:12px; flex-wrap: wrap;">
                 <button class="btn-primary-solid" onclick="addToCart(detailProduct.id, Number(detailQuantity.value))">Agregar al carrito</button>
                 <button class="btn-secondary-outline" onclick="buyNow(detailProduct.id, Number(detailQuantity.value))">Comprar ahora</button>
-                <button class="btn-outline" onclick="addToFavorites(detailProduct.id)">Guardar favorito</button>
+                <button class="btn-outline" onclick="addToFavorites(detailProduct.id)">Guardar en favoritos</button>
               </div>
             </div>
             <div class="detail-summary">
@@ -1954,13 +1954,13 @@
           <h3>Resumen de compra</h3>
           <div class="summary-line"><span>Subtotal</span><strong id="cartSubtotal">$0</strong></div>
           <div class="summary-total"><span>Total</span><strong id="cartTotal">$0</strong></div>
-          <button id="cartCheckoutButton" onclick="navigateTo('checkout')">Continuar compra</button>
+          <button id="cartCheckoutButton" onclick="navigateTo('checkout')">Continuar con la compra</button>
         </div>
       </section>
 
       <section id="checkout">
         <div class="section-header">
-          <div><h2>Checkout</h2><p>Completa tu compra en cuatro pasos.</p></div>
+          <div><h2>Finalizar compra</h2><p>Completa tu compra en cuatro pasos.</p></div>
           <button class="btn-secondary" onclick="navigateTo('cart')">Volver al carrito</button>
         </div>
 
@@ -2000,7 +2000,7 @@
         <div id="checkoutStep3" class="panel hidden">
           <div class="panel-card">
             <h3>Datos de pago y cuenta bancaria</h3>
-            <p style="color: var(--text-muted); margin-bottom: 20px;">Elige el método de pago y registra la cuenta donde deseas recibir tu dinero o devolución.</p>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">Elige un método de pago y registra una cuenta bancaria para recibir posibles devoluciones.</p>
             
             <div style="display: grid; gap: 16px; margin-bottom: 24px;">
               <div style="padding: 18px; border-radius: 16px; border: 2px solid transparent; background: var(--surface); cursor: pointer; transition: all 0.2s ease;" id="paymentNequi" onclick="selectPaymentMethod('nequi')">
@@ -2070,7 +2070,7 @@
                 <input id="bankCellPhone" type="tel" placeholder="Número de celular" />
                 <input id="bankEmail" type="email" placeholder="Correo electrónico" readonly />
                 <select id="bankMethodType">
-                  <option value="">Selecciona tu método</option>
+                  <option value="">Selecciona un tipo de cuenta o método</option>
                   <option value="Cuenta bancaria">Cuenta bancaria</option>
                   <option value="Nequi">Nequi</option>
                   <option value="Daviplata">Daviplata</option>
@@ -2128,7 +2128,7 @@
 
             <label style="display: flex; align-items: flex-start; gap: 10px; padding: 12px; border-radius: 12px; background: var(--surface-soft); margin-bottom: 18px; cursor: pointer;">
               <input id="paymentConfirmCheckbox" type="checkbox" style="margin-top: 4px; width: 18px; height: 18px; cursor: pointer;" />
-              <span style="color: var(--text); font-size: 0.95rem;">Confirmo que revisé la información y quiero finalizar mi pedido.</span>
+              <span style="color: var(--text); font-size: 0.95rem;">Confirmo que realicé el pago y que los datos del pedido son correctos.</span>
             </label>
 
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
@@ -2158,7 +2158,7 @@
 
       <section id="register">
         <div class="section-header">
-          <div><h2>Crea tu cuenta en ScriPapelería</h2><p>Regístrate rápido para guardar tus favoritos y revisar pedidos.</p></div>
+          <div><h2>Crea tu cuenta en ScriPapelería</h2><p>Regístrate fácilmente para guardar tus favoritos y consultar tus pedidos.</p></div>
           <button class="btn-secondary" onclick="navigateTo('login')">Ya tengo cuenta</button>
         </div>
         <div class="panel-card">
@@ -2252,7 +2252,7 @@
 
       <section id="admin">
         <div class="section-header">
-          <div><img class="admin-store-logo" src="logo-circular.jpeg" alt="Logo circular de ScriPapelería" loading="lazy" /><h2>Panel administrativo</h2><p>Monitorea ventas, productos, pagos y pedidos del inventario.</p></div>
+          <div><img class="admin-store-logo" src="logo-circular.jpeg" alt="Logo circular de ScriPapelería" loading="lazy" /><h2>Panel administrativo</h2><p>Consulta las ventas, los productos, los pagos y los pedidos.</p></div>
           <button class="btn-secondary" onclick="navigateTo('home')">Salir del panel</button>
         </div>
         <div class="stats-grid">
@@ -2297,13 +2297,13 @@
 
       <section id="contact">
         <div class="section-header">
-          <div><h2>Contacto</h2><p>¿Necesitas ayuda? Estamos aquí para ayudarte a elegir lo mejor.</p></div>
+          <div><h2>Contacto</h2><p>¿Tienes preguntas? Te ayudamos a elegir los productos que necesitas.</p></div>
           <button class="btn-secondary" onclick="navigateTo('home')">Volver a inicio</button>
         </div>
         <div class="contact-grid">
           <div class="contact-panel">
             <h2>Información de la tienda</h2>
-            <p>ScriPapelería es tu aliado en papelería y material escolar en Colombia. Contamos con envío nacional y atención rápida en WhatsApp.</p>
+            <p>ScriPapelería es tu aliada en papelería y material escolar en Colombia. Ofrecemos envíos a nivel nacional y atención rápida por WhatsApp.</p>
             <div class="contact-buttons">
               <a href="https://wa.me/573174437303" target="_blank">WhatsApp 317 443 7303</a>
               <a href="https://www.instagram.com/scripapeleria?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank">Instagram</a>
@@ -2318,7 +2318,7 @@
             <h2>Envíanos un mensaje</h2>
             <div class="form-grid">
               <input id="contactName" type="text" placeholder="Nombre" />
-              <input id="contactEmail" type="email" placeholder="Correo" />
+              <input id="contactEmail" type="email" placeholder="Correo electrónico" />
               <input id="contactSubject" type="text" placeholder="Asunto" />
               <textarea id="contactMessage" placeholder="Mensaje"></textarea>
             </div>
@@ -2329,12 +2329,12 @@
 
       <section id="info">
         <div class="section-header">
-          <div><h2>Sobre ScriPapelería</h2><p>Una tienda en línea diseñanda para estudiantes, creativos y profesionales.</p></div>
+          <div><h2>Sobre ScriPapelería</h2><p>Una tienda en línea diseñada para estudiantes, creativos y profesionales.</p></div>
           <button class="btn-secondary" onclick="navigateTo('home')">Volver a inicio</button>
         </div>
         <div class="grid-4">
-          <article class="card"><div class="card-body"><h3>Misión</h3><p>Ofrecer productos de papelería con calidad, disponibilidad y experiencia digital profesional para Colombia.</p></div></article>
-          <article class="card"><div class="card-body"><h3>Visión</h3><p>Ser el marketplace de referencia para estudiantes y oficinas que buscan papelería confiable y creativa.</p></div></article>
+          <article class="card"><div class="card-body"><h3>Misión</h3><p>Ofrecer productos de papelería de calidad y una experiencia de compra digital profesional en Colombia.</p></div></article>
+          <article class="card"><div class="card-body"><h3>Visión</h3><p>Ser la tienda en línea de referencia para estudiantes y oficinas que buscan productos de papelería confiables y creativos.</p></div></article>
           <article class="card"><div class="card-body"><h3>Valores</h3><p>Confianza, orden, creatividad y atención amable que genera tranquilidad al comprar en línea.</p></div></article>
           <article class="card"><div class="card-body"><h3>Compromiso</h3><p>Entregas puntuales, productos verificados y soporte directo para que tu pedido llegue sin contratiempos.</p></div></article>
         </div>
@@ -2390,7 +2390,7 @@
   <script>
     // ============ CONFIGURACIÓN EMAILJS ============
     // INSTRUCCIONES: Debes obtener estos valores de https://www.emailjs.com/
-    // 1. Registrate en emailjs.com
+    // 1. Regístrate en emailjs.com
     // 2. En "Email Services" conecta tu Gmail/Outlook y copia el SERVICE_ID
     // 3. En "Email Templates" crea una plantilla y copia el TEMPLATE_ID
     // 4. En "Account > API Keys" copia tu PUBLIC_KEY
@@ -2560,6 +2560,100 @@
         .replace(/\s+/g, ' ');
     }
 
+    const catalogCopyCorrections = Object.freeze({
+      'FELIZ DIA': 'FELIZ DÍA',
+      'ESPAÐOL': 'ESPAÑOL',
+      ESPAOL: 'ESPAÑOL',
+      ESPANOL: 'ESPAÑOL',
+      'PEQUEÐO': 'PEQUEÑO',
+      PEQUEO: 'PEQUEÑO',
+      'PEQUEÐA': 'PEQUEÑA',
+      PEQUEA: 'PEQUEÑA',
+      'NIÐA': 'NIÑA',
+      'NIÐO': 'NIÑO',
+      'NIÐAS': 'NIÑAS',
+      NIA: 'NIÑA',
+      'PIÐA': 'PIÑA',
+      ROTULOS: 'RÓTULOS',
+      ROTULO: 'RÓTULO',
+      LAPIZ: 'LÁPIZ',
+      ACRILICA: 'ACRÍLICA',
+      ACRILICO: 'ACRÍLICO',
+      METALICO: 'METÁLICO',
+      METALICA: 'METÁLICA',
+      PLASTICO: 'PLÁSTICO',
+      TERMICO: 'TÉRMICO',
+      TERMICA: 'TÉRMICA',
+      GEOMETRICO: 'GEOMÉTRICO',
+      ELECTRICO: 'ELÉCTRICO',
+      ELECTRICA: 'ELÉCTRICA',
+      NINOS: 'NIÑOS',
+      NINAS: 'NIÑAS',
+      NINO: 'NIÑO',
+      NINA: 'NIÑA',
+      PAPA: 'PAPÁ',
+      DEGRADE: 'DEGRADÉ',
+      CORAZON: 'CORAZÓN',
+      PAGARE: 'PAGARÉ',
+      BITACORA: 'BITÁCORA',
+      ABACO: 'ÁBACO',
+      COMPAS: 'COMPÁS',
+      TEMPERA: 'TÉMPERA',
+      OLEO: 'ÓLEO',
+      CARTON: 'CARTÓN',
+      BAMBU: 'BAMBÚ',
+      CREPE: 'CREPÉ',
+      BISTURY: 'BISTURÍ',
+      PLUMON: 'PLUMÓN',
+      ARTISTICO: 'ARTÍSTICO',
+      DIDACTICO: 'DIDÁCTICO',
+      CLASICO: 'CLÁSICO',
+      MEDICO: 'MÉDICO',
+      LIQUIDO: 'LÍQUIDO',
+      ECOLOGICO: 'ECOLÓGICO',
+      MUNECA: 'MUÑECA',
+      MAGNETICO: 'MAGNÉTICO',
+      BASICO: 'BÁSICO',
+      GRAFICO: 'GRÁFICO',
+      ECONOMICO: 'ECONÓMICO',
+      ECONOMICA: 'ECONÓMICA',
+      FISICO: 'FÍSICO',
+      TECNICO: 'TÉCNICO',
+      BRUJULA: 'BRÚJULA',
+      AMERICA: 'AMÉRICA',
+      INGLES: 'INGLÉS',
+      FRANCES: 'FRANCÉS',
+      MUSICA: 'MÚSICA',
+      NUMERO: 'NÚMERO',
+      MATEMATICAS: 'MATEMÁTICAS',
+      POLIESTER: 'POLIÉSTER',
+      ARBOL: 'ÁRBOL',
+      BALON: 'BALÓN',
+      FUTBOL: 'FÚTBOL',
+      PAJARO: 'PÁJARO',
+      HEROES: 'HÉROES',
+      FLUOR: 'FLÚOR',
+      LIMON: 'LIMÓN',
+      FANTASIA: 'FANTASÍA',
+      PORTATIL: 'PORTÁTIL',
+      FACIL: 'FÁCIL',
+      MARMOL: 'MÁRMOL',
+      HOLOGRAFICO: 'HOLOGRÁFICO'
+    });
+    const catalogCopyCorrectionPattern = new RegExp(
+      `\\b(${Object.keys(catalogCopyCorrections).join('|')})\\b`,
+      'gi'
+    );
+
+    function correctCatalogCopy(value) {
+      return String(value || '').replace(catalogCopyCorrectionPattern, word => {
+        const correction = catalogCopyCorrections[word.toUpperCase()];
+        if (word === word.toUpperCase()) return correction;
+        if (word === word.toLowerCase()) return correction.toLocaleLowerCase('es');
+        return correction[0] + correction.slice(1).toLocaleLowerCase('es');
+      });
+    }
+
     function escapeHTML(value) {
       return String(value ?? '')
         .replace(/&/g, '&amp;')
@@ -2674,7 +2768,7 @@
       ];
       return {
         id,
-        name: item.name,
+        name: correctCatalogCopy(item.name),
         brand,
         brandSource: brand === 'Marca no especificada' ? 'missing' : 'inferred',
         category,
@@ -2683,7 +2777,7 @@
         stock: null,
         rating: null,
         reviews: null,
-        description: item.description || '',
+        description: correctCatalogCopy(item.description),
         features: facts.slice(0, 11),
         specs: facts.slice(11),
         images: [CATALOG_REFERENCE_IMAGE],
@@ -3307,7 +3401,7 @@
       renderFeatured();
       renderHomeCollections();
       renderCatalog();
-      showToast('Favorito actualizado.');
+      showToast('Tu lista de favoritos se actualizó.');
     }
 
     function addToFavorites(id) {
@@ -3333,7 +3427,7 @@
     function signIn() {
       const email = document.getElementById('loginEmail').value.trim().toLowerCase();
       const password = document.getElementById('loginPassword').value;
-      if (!email || !password) { showToast('Completa el correo y la contraseña.'); return; }
+      if (!email || !password) { showToast('Completa el correo electrónico y la contraseña.'); return; }
       const users = window.scriUsers || [];
       const user = users.find(u => u.email === email && u.password === encodePassword(password));
       if (!user) { showToast('Correo o contraseña incorrectos.'); return; }
@@ -3355,13 +3449,13 @@
       if (!name || !lastName || !email || !phone || !password || !confirm) { showToast('Completa todos los campos para crear tu cuenta.'); return; }
       if (password !== confirm) { showToast('Las contraseñas deben coincidir.'); return; }
       window.scriUsers = window.scriUsers || [];
-      if (window.scriUsers.find(u => u.email === email)) { showToast('Ya existe una cuenta con ese correo.'); return; }
+      if (window.scriUsers.find(u => u.email === email)) { showToast('Ya existe una cuenta asociada a este correo electrónico.'); return; }
       const newUser = { name, lastName, email, phone, password: encodePassword(password), addresses: [], orders: [] };
       window.scriUsers.push(newUser);
       state.user = { logged: true, name, lastName, email, phone };
       saveState();
       updateProfilePanel();
-      showToast('Cuenta creada correctamente. ¡Bienvenido!');
+      showToast('Tu cuenta se creó correctamente. ¡Te damos la bienvenida!');
       state.checkoutStep = 3;
       navigateTo('checkout');
     }
@@ -3376,7 +3470,7 @@
 
     function sendRecovery() {
       const email = document.getElementById('recoveryEmail').value.trim().toLowerCase();
-      if (!email) { showToast('Ingresa tu correo para recuperar la contraseña.'); return; }
+      if (!email) { showToast('Ingresa tu correo electrónico para recuperar la contraseña.'); return; }
       window.scriUsers = window.scriUsers || [];
       const user = window.scriUsers.find(u => u.email === email);
       if (!user) { showToast('No existe una cuenta registrada con ese correo.'); return; }
@@ -3400,7 +3494,7 @@
       const recovery = JSON.parse(localStorage.getItem('scriRecovery') || '{}');
       const request = recovery[email];
       if (!email || !token || !password || !confirmation) {
-        showToast('Completa el correo, el código y los campos de contraseña.');
+        showToast('Completa tu correo electrónico, el código y ambos campos de contraseña.');
         return;
       }
       if (!request || request.expires < Date.now() || request.token !== token) {
@@ -3601,7 +3695,7 @@
       bankFormField('bankIsPrimary').checked = !!account.isPrimary;
       bankFormField('bankAccountFormId').value = account.id;
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      showToast('Edita la cuenta y guarda los cambios.');
+      showToast('Actualiza los datos de la cuenta y guarda los cambios.');
     }
 
     function deleteBankAccount(accountId) {
@@ -3754,7 +3848,7 @@
     function showOrderDetail(id) {
       const order = data.orders.find(item => item.id === id);
       if (!order) return;
-      showToast(`Pedido ${id}: ${order.status}. Total ${currency(order.total)}.`);
+      showToast(`Pedido ${id}. Estado: ${order.status}. Total: ${currency(order.total)}.`);
     }
 
     function renderFavorites() {
@@ -3986,7 +4080,7 @@ Actualizado: ${new Date().toLocaleString('es-CO')}
     function updateCheckout() {
       if (!state.user.logged) {
         navigateTo('login');
-        showToast('⚠️ Debes iniciar sesión para continuar con el pago.');
+        showToast('⚠️ Debes iniciar sesión para continuar con la compra.');
         return;
       }
 
@@ -4018,7 +4112,8 @@ Actualizado: ${new Date().toLocaleString('es-CO')}
       const totals = getCartTotals();
 
       if (document.getElementById('confirmProductCount')) {
-        document.getElementById('confirmProductCount').textContent = `${state.cart.length} productos`;
+        const productCount = state.cart.length;
+        document.getElementById('confirmProductCount').textContent = `${productCount} ${productCount === 1 ? 'producto' : 'productos'}`;
         document.getElementById('confirmSubtotal').textContent = currency(totals.subtotal);
         document.getElementById('confirmTotal').textContent = currency(totals.total);
       }
@@ -4064,7 +4159,7 @@ Actualizado: ${new Date().toLocaleString('es-CO')}
         const last = document.getElementById('checkoutLastName').value.trim();
         const email = document.getElementById('checkoutEmail').value.trim();
         const phone = document.getElementById('checkoutPhone').value.trim();
-        if (!name || !email || !phone) { showToast('Completa nombre, correo y teléfono.'); return; }
+        if (!name || !email || !phone) { showToast('Completa el nombre, el correo electrónico y el teléfono.'); return; }
         state.checkoutData = state.checkoutData || {};
         state.checkoutData.customer = { name, last, email, phone };
         const users = window.scriUsers || [];
@@ -4077,7 +4172,7 @@ Actualizado: ${new Date().toLocaleString('es-CO')}
         const addr = document.getElementById('checkoutAddress')?.value.trim();
         const addr2 = document.getElementById('checkoutAddress2')?.value.trim();
         if (dept || city || addr) {
-          if (!dept || !city || !addr) { showToast('Completa la dirección: departamento, ciudad y dirección.'); return; }
+          if (!dept || !city || !addr) { showToast('Indica el departamento, la ciudad y la dirección de entrega.'); return; }
           state.checkoutData = state.checkoutData || {};
           state.checkoutData.address = { department: dept, city, full: `${addr}${addr2 ? ' - ' + addr2 : ''}` };
         }
@@ -4091,7 +4186,7 @@ Actualizado: ${new Date().toLocaleString('es-CO')}
           return;
         }
         if (!selectedBank) {
-          showToast('Registra y selecciona una cuenta bancaria antes de continuar.');
+          showToast('Registra una cuenta bancaria y selecciónala antes de continuar.');
           return;
         }
         state.checkoutData = state.checkoutData || {};
@@ -4113,7 +4208,7 @@ Actualizado: ${new Date().toLocaleString('es-CO')}
       const customer = state.checkoutData.customer || (state.user.logged ? { name: state.user.name, last: state.user.lastName, email: state.user.email, phone: state.user.phone } : null);
       const address = state.checkoutData.address || null;
       const payment = state.checkoutData.payment || 'No especificado';
-      if (!customer || !customer.name || !customer.email) { showToast('Completa la información del cliente antes de confirmar.'); return; }
+      if (!customer || !customer.name || !customer.email) { showToast('Completa los datos del cliente antes de confirmar.'); return; }
       const items = state.cart.map(item => ({ id: item.id, quantity: item.quantity, price: data.products.find(p => p.id === item.id)?.price || 0 }));
       const newOrder = {
         id: `SCP-${Math.floor(1000 + Math.random() * 9000)}`,
@@ -4192,10 +4287,10 @@ Actualizado: ${new Date().toLocaleString('es-CO')}
         ? (address.full || `${address.city || ''} ${address.department || ''}`.trim())
         : 'No registrada';
 
-      const methodLabel = paymentMethod === 'nequi' ? 'Nequi' : paymentMethod === 'daviplata' ? 'Daviplata' : paymentMethod === 'bancolombia' ? 'Bancolombia' : 'Transferencia / Pago';
+      const methodLabel = paymentMethod === 'nequi' ? 'Nequi' : paymentMethod === 'daviplata' ? 'Daviplata' : paymentMethod === 'bancolombia' ? 'Bancolombia' : 'Transferencia o pago';
 
       return [
-        'NUEVO PEDIDO – ScriPapeleria',
+        'NUEVO PEDIDO – ScriPapelería',
         '',
         `Cliente: ${customer}`,
         `Correo: ${email}`,
@@ -4231,7 +4326,7 @@ Actualizado: ${new Date().toLocaleString('es-CO')}
       // Validar que se confirmó el pago
       const checkbox = document.getElementById('paymentConfirmCheckbox');
       if (!checkbox.checked) {
-        showToast('⚠️ Debes confirmar que realizaste la transferencia.');
+        showToast('⚠️ Debes confirmar que realizaste el pago.');
         return;
       }
 
@@ -4333,7 +4428,7 @@ Actualizado: ${new Date().toLocaleString('es-CO')}
 
       const methodDisplay = paymentRequest.method === 'nequi' 
         ? '📱 Nequi: 315 3269410'
-        : '🏦 Bancolombia (Ahorro): 84850645671';
+        : '🏦 Bancolombia (cuenta de ahorros): 84850645671';
 
       // Preparar datos del correo
       const templateParams = {
@@ -4343,7 +4438,7 @@ Actualizado: ${new Date().toLocaleString('es-CO')}
         message: `
 Hola ${paymentRequest.userName},
 
-Tu solicitud de pago ha sido registrada exitosamente.
+Tu solicitud de pago se registró correctamente.
 
 DATOS DE TU SOLICITUD:
 —————————————————
@@ -4355,7 +4450,7 @@ Fecha: ${paymentRequest.createdAt}
 
 PRÓXIMOS PASOS:
 1. Verifica que realizaste la transferencia con los datos anteriores
-2. Nuestro equipo validará tu pago en las próximas 24-48 horas
+2. Nuestro equipo validará tu pago en las próximas 24 a 48 horas
 3. Recibirás un correo cuando tu pago sea aprobado
 
 DETALLES DE CONTACTO:
@@ -4434,7 +4529,7 @@ Si tienes dudas, contáctanos por WhatsApp: 317 443 7303
       
       // Validar que EmailJS esté configurado
       if (!emailjsConfigured) {
-        showToast('❌ El sistema de correos no está disponible. Por favor, intenta más tarde.');
+        showToast('❌ El servicio de correo electrónico no está disponible. Inténtalo más tarde.');
         console.error('EmailJS no está configurado. Falta: SERVICE_ID, TEMPLATE_ID o PUBLIC_KEY');
         return;
       }
@@ -4452,7 +4547,7 @@ Si tienes dudas, contáctanos por WhatsApp: 317 443 7303
       });
       localStorage.setItem('scriMessages', JSON.stringify(messages));
       
-      // Desabilitar el botón para evitar múltiples envíos
+      // Deshabilitar el botón para evitar múltiples envíos
       sendButton.disabled = true;
       const originalText = sendButton.textContent;
       sendButton.textContent = 'Enviando...';
@@ -4487,7 +4582,7 @@ Si tienes dudas, contáctanos por WhatsApp: 317 443 7303
           document.getElementById('contactSubject').value = '';
           document.getElementById('contactMessage').value = '';
           
-          // Reabilitar botón
+          // Rehabilitar el botón
           sendButton.disabled = false;
           sendButton.textContent = originalText;
         }, function(error) {
@@ -4499,7 +4594,7 @@ Si tienes dudas, contáctanos por WhatsApp: 317 443 7303
               : '❌ No pudimos enviar el mensaje. Por favor, inténtalo nuevamente.'
           );
           
-          // Reabilitar botón
+          // Rehabilitar el botón
           sendButton.disabled = false;
           sendButton.textContent = originalText;
         });
